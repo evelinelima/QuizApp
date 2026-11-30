@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.publicacao.outputs.page_url }}
+      url: ${{ steps.publicacao.outputs.page_url || steps.publicacao2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - name: Publica os arquivos como estão (sem processamento Jekyll)
@@ -52,4 +52,13 @@ jobs:
         with:
           path: web
       - id: publicacao
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # Às vezes o GitHub ainda não registrou os arquivos enviados um instante antes
+      # ("No artifacts named github-pages"). Nesse caso, espera um pouco e tenta de novo.
+      - name: Espera o GitHub registrar os arquivos
+        if: steps.publicacao.outcome == 'failure'
+        run: sleep 20
+      - id: publicacao2
+        if: steps.publicacao.outcome == 'failure'
         uses: actions/deploy-pages@v4
