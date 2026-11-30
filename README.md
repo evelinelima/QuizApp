@@ -30,7 +30,7 @@ Cada pergunta tem um tema (Matemática, Ciências, Inglês...).
 - **No editor:** toque num tema que já existe ou escreva um novo. Se escrever "matematica", o app entende que é "Matemática".
 - **Em Minhas perguntas:** a lista aparece separada por tema, com um filtro para ver só um tema. Com um tema filtrado, **Adicionar** já cria a pergunta nele. O botão **Renomear**, ao lado de cada tema, muda o nome em todas as perguntas daquele tema de uma vez.
 - **No jogo:** o tema aparece em cima de cada pergunta. No resultado, a parte **Por tema** mostra os acertos de cada tema, para saber o que revisar.
-- **Perguntas sem tema** ficam em "Sem tema". As 106 de exemplo já vêm separadas em 10 temas: 40 de matérias da escola, 21 sobre a história da Copa do Mundo e 45 do quiz literário (Harry Potter, Percy Jackson e O Senhor dos Anéis, 15 de cada).
+- **Perguntas sem tema** ficam em "Sem tema". As 156 de exemplo já vêm separadas em 12 temas: 40 de matérias da escola, 21 sobre a história da Copa do Mundo, 45 do quiz literário (Harry Potter, Percy Jackson e O Senhor dos Anéis, 15 de cada), 20 de clássicos infantis e 30 de clássicos brasileiros.
 
 ### Níveis de dificuldade
 
@@ -40,7 +40,7 @@ Cada pergunta é **Fácil**, **Média** ou **Difícil**. O nível aparece com tr
 - **Em Minhas perguntas:** cada cartão mostra o nível, e há um filtro por nível que funciona junto com o filtro por tema.
 - **Na Nova rodada:** em **Qual nível de dificuldade?**, escolha um ou mais níveis. Dá para combinar com os temas, por exemplo Matemática + Difícil.
 - **No jogo:** o nível aparece em cima da pergunta. No resultado, a parte **Por nível** mostra os acertos de cada nível, quando a rodada mistura níveis.
-- **Exemplos:** as 106 perguntas de exemplo vêm com nível: 39 fáceis, 40 médias e 27 difíceis.
+- **Exemplos:** as 156 perguntas de exemplo vêm com nível: 54 fáceis, 60 médias e 42 difíceis.
 
 ### Perguntas novas que chegam com o app
 
@@ -48,6 +48,9 @@ Quando uma atualização traz um pacote de perguntas, os aparelhos que já têm 
 
 - **Copa do Mundo:** 21 perguntas sobre a história das Copas, da criação da FIFA à Copa feminina.
 - **Quiz literário:** 45 perguntas das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis (15 de cada, com os nomes das edições brasileiras). Para jogar o quiz literário inteiro, marque as três sagas em **Quais temas?**.
+- **Clássicos da literatura:** 50 perguntas em dois temas.
+  - **Clássicos infantis** (20): Peter Pan, Cinderela, A Pequena Sereia e Branca de Neve. Só entram detalhes que são iguais no livro original e nas versões mais conhecidas, ou a pergunta diz de qual versão está falando.
+  - **Clássicos brasileiros** (30): do Sítio do Picapau Amarelo, O Menino Maluquinho e Meu Pé de Laranja Lima até Dom Casmurro, Memórias Póstumas de Brás Cubas, O Alienista, Iracema, O Guarani, Macunaíma, Vidas Secas, O Cortiço, Capitães da Areia, A Hora da Estrela, Grande Sertão: Veredas, O Quinze, Os Sertões, Triste Fim de Policarpo Quaresma e poemas de Gonçalves Dias, Castro Alves e Drummond.
 
 No convite:
 

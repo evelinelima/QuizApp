@@ -18,7 +18,8 @@
   var ELOGIOS = ['Mandou bem!', 'Isso mesmo!', 'Acertou!', 'Muito bem!', 'Certinho!'];
 
   // 40 perguntas de exemplo, separadas em 6 temas e 3 níveis (18 fáceis, 13 médias, 9 difíceis).
-  // Mais abaixo entram as 21 da Copa do Mundo e as 45 do quiz literário: ao todo, 106 perguntas em 10 temas.
+  // Mais abaixo entram as 21 da Copa do Mundo, as 45 do quiz literário e as 50 dos clássicos:
+  // ao todo, 156 perguntas em 12 temas.
   var EXEMPLOS = [
     { tema: 'Geografia', nivel: 'facil', texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
     { tema: 'Ciências', nivel: 'facil', texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
@@ -139,13 +140,71 @@
     { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Quantos anos Bilbo completa na festa de aniversário do começo da história?', alternativas: ['100', '99', '111', '120'], correta: 2 },
     { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Que criaturas parecidas com árvores ajudam a derrotar Saruman?', alternativas: ['Os Orcs', 'Os Ents', 'Os Nazgûl', 'Os Trolls'], correta: 1 }
   ];
-  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO, LITERARIO);
+
+  // Clássicos da literatura: contos clássicos infantis (20) e clássicos brasileiros (30).
+  // Nos contos, só detalhes que são iguais nos livros originais e nas versões mais conhecidas,
+  // ou com a versão dita na própria pergunta (ex.: a fada madrinha é da versão de Perrault).
+  var CLASSICOS = [
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Quem escreveu Peter Pan?', alternativas: ['Charles Perrault', 'J.M. Barrie', 'Hans Christian Andersen', 'Lewis Carroll'], correta: 1 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Como se chama a terra onde Peter Pan mora?', alternativas: ['País das Maravilhas', 'Nárnia', 'Terra do Nunca', 'Terra de Oz'], correta: 2 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Qual é o nome da fadinha amiga de Peter Pan?', alternativas: ['Sininho', 'Fada Madrinha', 'Fada Azul', 'Flora'], correta: 0 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Qual é o nome do pirata inimigo de Peter Pan?', alternativas: ['Barba Negra', 'Long John Silver', 'Capitão Nemo', 'Capitão Gancho'], correta: 3 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Que animal engoliu a mão do Capitão Gancho?', alternativas: ['Um tubarão', 'Um crocodilo', 'Uma baleia', 'Um leão'], correta: 1 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Como se chama a menina que vai com os irmãos para a Terra do Nunca?', alternativas: ['Alice', 'Dorothy', 'Wendy', 'Lúcia'], correta: 2 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Até que horas durava o encanto da fada madrinha de Cinderela?', alternativas: ['Meia-noite', 'Dez da noite', 'Uma da manhã', 'O amanhecer'], correta: 0 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Em que a fada madrinha de Cinderela transformou uma abóbora?', alternativas: ['Num cavalo', 'Num vestido', 'Num palácio', 'Numa carruagem'], correta: 3 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'O que Cinderela perdeu ao fugir do baile?', alternativas: ['Um colar', 'Um sapatinho de cristal', 'Uma luva', 'Uma coroa'], correta: 1 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Como o príncipe encontrou Cinderela depois do baile?', alternativas: ['Seguindo as pegadas dela', 'Reconhecendo a voz dela', 'Pedindo que as moças provassem o sapatinho', 'Mostrando um retrato dela'], correta: 2 },
+    { tema: 'Clássicos infantis', nivel: 'dificil', texto: 'Quem escreveu a versão de Cinderela com fada madrinha e carruagem de abóbora?', alternativas: ['Charles Perrault', 'Os Irmãos Grimm', 'Hans Christian Andersen', 'Monteiro Lobato'], correta: 0 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Quem escreveu A Pequena Sereia?', alternativas: ['Os Irmãos Grimm', 'Charles Perrault', 'J.M. Barrie', 'Hans Christian Andersen'], correta: 3 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'O que a Pequena Sereia entrega à bruxa do mar em troca das pernas?', alternativas: ['O cabelo', 'A voz', 'A coroa', 'A memória'], correta: 1 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Por quem a Pequena Sereia se apaixona?', alternativas: ['Por um pescador', 'Por um pirata', 'Por um príncipe', 'Por um tritão'], correta: 2 },
+    { tema: 'Clássicos infantis', nivel: 'dificil', texto: 'Em que país nasceu Hans Christian Andersen, autor de A Pequena Sereia?', alternativas: ['Dinamarca', 'Alemanha', 'França', 'Inglaterra'], correta: 0 },
+    { tema: 'Clássicos infantis', nivel: 'medio', texto: 'Quem escreveu a versão mais conhecida de Branca de Neve?', alternativas: ['Charles Perrault', 'Os Irmãos Grimm', 'Esopo', 'Hans Christian Andersen'], correta: 1 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Quantos anões vivem com Branca de Neve?', alternativas: ['5', '6', '9', '7'], correta: 3 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'O que a rainha pergunta ao espelho mágico?', alternativas: ['Quem é a mais rica', 'Quem é a mais sábia', 'Quem é a mais bela', 'Quem é a mais forte'], correta: 2 },
+    { tema: 'Clássicos infantis', nivel: 'facil', texto: 'Com qual fruta envenenada a rainha engana Branca de Neve?', alternativas: ['Uma maçã', 'Uma pera', 'Um morango', 'Uma uva'], correta: 0 },
+    { tema: 'Clássicos infantis', nivel: 'dificil', texto: 'No conto dos Irmãos Grimm, quantas vezes a rainha disfarçada tenta matar Branca de Neve?', alternativas: ['1', '2', '5', '3'], correta: 3 },
+
+    { tema: 'Clássicos brasileiros', nivel: 'facil', texto: 'Quem criou o Sítio do Picapau Amarelo?', alternativas: ['Ziraldo', 'Monteiro Lobato', 'Machado de Assis', 'Ruth Rocha'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'facil', texto: 'Como se chama a boneca de pano falante do Sítio do Picapau Amarelo?', alternativas: ['Narizinho', 'Cuca', 'Emília', 'Tia Nastácia'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Qual personagem do Sítio do Picapau Amarelo é um sabugo de milho muito sábio?', alternativas: ['Visconde de Sabugosa', 'Marquês de Rabicó', 'Saci', 'Pedrinho'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'facil', texto: 'Quem escreveu O Menino Maluquinho?', alternativas: ['Mauricio de Sousa', 'Monteiro Lobato', 'Ana Maria Machado', 'Ziraldo'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'facil', texto: 'O que o Menino Maluquinho usa na cabeça?', alternativas: ['Um boné', 'Uma panela', 'Um chapéu', 'Uma coroa'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Qual é o nome do menino de Meu Pé de Laranja Lima?', alternativas: ['Pedrinho', 'Bentinho', 'Zezé', 'Juca'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Em Meu Pé de Laranja Lima, como Zezé chama o seu pé de laranja lima?', alternativas: ['Minguinho', 'Xodó', 'Galhinho', 'Totoca'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Quem escreveu Dom Casmurro?', alternativas: ['José de Alencar', 'Graciliano Ramos', 'Jorge Amado', 'Machado de Assis'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Em Dom Casmurro, qual personagem tem "olhos de ressaca"?', alternativas: ['Iracema', 'Capitu', 'Gabriela', 'Macabéa'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Qual é a grande dúvida de Bentinho em Dom Casmurro?', alternativas: ['Quem matou o seu pai', 'Onde está o tesouro da família', 'Se Capitu o traiu com Escobar', 'Se deve se mudar para Portugal'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Memórias Póstumas de Brás Cubas é narrado por quem?', alternativas: ['Um defunto', 'Um cachorro', 'Uma criança', 'Um padre'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Em O Alienista, de Machado de Assis, como se chama o hospício de Simão Bacamarte?', alternativas: ['Casa Amarela', 'Solar dos Loucos', 'Pavilhão Azul', 'Casa Verde'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Quem escreveu Iracema?', alternativas: ['Machado de Assis', 'José de Alencar', 'Castro Alves', 'Gonçalves Dias'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Como Iracema é chamada no romance de José de Alencar?', alternativas: ['A moça dos olhos de ressaca', 'A rainha da floresta', 'A virgem dos lábios de mel', 'A flor do sertão'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Em O Guarani, de José de Alencar, qual é o nome do indígena que protege Ceci?', alternativas: ['Peri', 'Ubirajara', 'Poti', 'Macunaíma'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Qual é o subtítulo de Macunaíma, de Mário de Andrade?', alternativas: ['O guerreiro da floresta', 'O rei do sertão', 'O menino do mato', 'O herói sem nenhum caráter'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Qual é a frase que Macunaíma vive repetindo?', alternativas: ['"Ao vencedor, as batatas!"', '"Ai, que preguiça!"', '"Minha terra tem palmeiras"', '"Tinha uma pedra no meio do caminho"'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Quem escreveu Vidas Secas?', alternativas: ['Jorge Amado', 'Rachel de Queiroz', 'Graciliano Ramos', 'Guimarães Rosa'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Como se chama a cachorra da família em Vidas Secas?', alternativas: ['Baleia', 'Lassie', 'Pintada', 'Branquinha'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Quem escreveu O Cortiço?', alternativas: ['Lima Barreto', 'Euclides da Cunha', 'Machado de Assis', 'Aluísio Azevedo'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Em Capitães da Areia, de Jorge Amado, quem é o líder dos meninos?', alternativas: ['Sem-Pernas', 'Pedro Bala', 'Professor', 'Gato'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Em que cidade se passa Capitães da Areia?', alternativas: ['Recife', 'Rio de Janeiro', 'Salvador', 'Fortaleza'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Qual é o nome da personagem principal de A Hora da Estrela, de Clarice Lispector?', alternativas: ['Macabéa', 'Capitu', 'Gabriela', 'Aurélia'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Quem escreveu Grande Sertão: Veredas?', alternativas: ['Graciliano Ramos', 'Jorge Amado', 'Erico Verissimo', 'Guimarães Rosa'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'O romance O Quinze, de Rachel de Queiroz, fala de qual acontecimento?', alternativas: ['A Proclamação da República', 'A grande seca de 1915', 'A Guerra de Canudos', 'A chegada da família real'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'facil', texto: 'Como continua o verso "Minha terra tem palmeiras..."?', alternativas: ['"onde mora o beija-flor"', '"onde corre o rio-mar"', '"onde canta o sabiá"', '"onde brilha o luar"'], correta: 2 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Qual poeta ficou conhecido como "o poeta dos escravos"?', alternativas: ['Castro Alves', 'Álvares de Azevedo', 'Olavo Bilac', 'Gonçalves Dias'], correta: 0 },
+    { tema: 'Clássicos brasileiros', nivel: 'medio', texto: 'Qual poeta escreveu "No meio do caminho tinha uma pedra"?', alternativas: ['Manuel Bandeira', 'Vinicius de Moraes', 'Cecília Meireles', 'Carlos Drummond de Andrade'], correta: 3 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Os Sertões, de Euclides da Cunha, conta a história de qual conflito?', alternativas: ['A Guerra do Paraguai', 'A Guerra de Canudos', 'A Revolução Farroupilha', 'A Inconfidência Mineira'], correta: 1 },
+    { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Quem escreveu Triste Fim de Policarpo Quaresma?', alternativas: ['Aluísio Azevedo', 'Machado de Assis', 'Lima Barreto', 'Monteiro Lobato'], correta: 2 }
+  ];
+  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO, LITERARIO, CLASSICOS);
 
   // Pacotes de perguntas que chegam com as atualizações do app. Quem já tem perguntas salvas
   // recebe um convite na tela inicial; nada é adicionado sem a pessoa tocar em "Adicionar".
   var PACOTES = [
     { id: 'copa-do-mundo', nome: 'Copa do Mundo', descricao: 'sobre a história das Copas, da criação da FIFA à Copa feminina', perguntas: COPA_DO_MUNDO },
-    { id: 'quiz-literario', nome: 'Quiz literário', descricao: 'das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis', perguntas: LITERARIO }
+    { id: 'quiz-literario', nome: 'Quiz literário', descricao: 'das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis', perguntas: LITERARIO },
+    { id: 'classicos', nome: 'Clássicos da literatura', descricao: 'de contos clássicos (Peter Pan, Cinderela, A Pequena Sereia e Branca de Neve) e de clássicos brasileiros', perguntas: CLASSICOS }
   ];
 
   var SEM_TEMA = 'Sem tema';
