@@ -804,6 +804,39 @@ html[data-tela="rodada"] { scroll-padding-bottom: 8rem; }
   .barra-tema { grid-column: 1 / -1; grid-row: 2; margin-top: .35rem; }
 }
 
+/* ============ Níveis de dificuldade ============ */
+
+/* três barrinhas, como o sinal do celular: 1 = fácil, 2 = médio, 3 = difícil */
+.nivel { display: inline-flex; align-items: flex-end; height: .95em; margin-right: .45em; vertical-align: -.08em; }
+.nivel i { display: block; width: .24em; margin-right: .14em; border-radius: .08em; background: currentColor; opacity: .25; }
+.nivel i:last-child { margin-right: 0; }
+.nivel i:nth-child(1) { height: 45%; }
+.nivel i:nth-child(2) { height: 72%; }
+.nivel i:nth-child(3) { height: 100%; }
+.nivel-1 i:nth-child(1), .nivel-2 i:nth-child(-n+2), .nivel-3 i { opacity: 1; }
+
+/* tema e nível em cima da pergunta */
+.etiquetas-pergunta { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: .8rem; }
+.etiquetas-pergunta .tema-pergunta { margin: .2rem .3rem; }
+
+/* nível no cartão de "Minhas perguntas" */
+.cartao-topo { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: .8rem; }
+.cartao .cartao-topo h3 { margin: 0; }  /* vence o .cartao h3, que vem depois */
+.cartao-nivel {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-left: .8rem;
+  padding: .25rem .7rem;
+  border-radius: 999px;
+  background: var(--papel-2);
+  color: var(--tinta-suave);
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filtro-niveis { margin-top: .7rem; }
+
 /* ============ Minhas perguntas ============ */
 
 .cabecalho { display: flex; align-items: center; margin-bottom: 1.4rem; }
