@@ -1,0 +1,8 @@
+<resources>
+    <!-- Tema claro (caderno). A página segue o tema do sistema por este arquivo e por values-night. -->
+    <style name="TemaQuiz" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/papel</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

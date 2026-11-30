@@ -1,0 +1,8 @@
+<resources>
+    <!-- Tema escuro (lousa). -->
+    <style name="TemaQuiz" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lousa</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
