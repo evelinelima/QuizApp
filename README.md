@@ -15,7 +15,7 @@ App de perguntas com 4 alternativas. O mesmo app abre no **celular Android**, no
 | **Windows** | Clique duas vezes em `Quiz.html`. Abre no Edge ou no Chrome. Para tela cheia, use o botão no canto ou a tecla F11. |
 | **TV interativa / painel com Android** | Instale o `Quiz.apk` (copie por pendrive e abra no gerenciador de arquivos). Ele aparece na lista de apps, e na tela inicial se for Android TV. |
 | **Celular Android** | Instale o `Quiz.apk`. O Android pede para permitir "instalar apps desconhecidos" na primeira vez. |
-| **Qualquer TV com navegador** | Abra o endereço do site (veja "Publicar como site" abaixo). |
+| **Qualquer aparelho com navegador** | Abra o endereço do site (veja "Site para outras pessoas" abaixo). No Chrome ou no Edge, o botão **Instalar** coloca o Quiz como aplicativo. |
 
 ### Atualizar o app sem perder as perguntas
 
@@ -70,6 +70,7 @@ app/                  ← "moldura" Android: uma WebView que abre a pasta web/
 ferramentas/
   gerar-arquivo-unico.mjs  ← gera dist/Quiz.html (tudo num arquivo só)
   gerar-icones.js          ← gera os ícones PNG e o banner da Android TV
+  preparar-site.mjs        ← monta dist/site para publicar o site (veja abaixo)
 ```
 
 O JavaScript usa só recursos "clássicos", sem `?.`, `??` ou spread em objetos, e o CSS evita `gap` em flexbox e `color-mix`. Isso é de propósito: TVs e painéis de sala de aula costumam ter navegador desatualizado.
@@ -88,12 +89,18 @@ O APK sai em `app/build/outputs/apk/debug/app-debug.apk`. Também dá para abrir
 
 No GitHub, o workflow **Gerar APK e Quiz.html** roda a cada push e deixa os dois arquivos para baixar na aba **Actions**.
 
-### Publicar como site
+### Site para outras pessoas
 
-1. No repositório, ative **Settings → Pages → Source: GitHub Actions**. Em conta gratuita do GitHub, o Pages só funciona em repositório **público**.
-2. Em **Actions → Publicar site → Run workflow**, coloque a pasta `web/` no ar, num endereço como `https://SEU-USUARIO.github.io/QuizApp/`. Repita esse passo depois de cada mudança.
+O site fica num **repositório público separado** (ex.: `evelinelima/quiz`), que guarda só os arquivos do app. Assim qualquer pessoa abre pelo link, e este repositório, com o código e a chave de assinatura do APK, continua privado.
 
-Por esse endereço:
+- **Endereço:** `https://evelinelima.github.io/quiz/`. Abre no navegador do celular, do computador e da TV.
+- **Instalar:** no Chrome ou no Edge, o botão **Instalar** da tela inicial coloca o Quiz como aplicativo, com ícone na tela do celular ou no menu Iniciar do Windows. Depois de instalado, funciona sem internet.
+- **Perguntas:** cada pessoa cadastra as próprias, guardadas no aparelho dela. Para passar perguntas para alguém, use **Exportar** e **Importar**.
 
-- **Windows**: no Edge, menu **⋯ → Aplicativos → Instalar este site como aplicativo**. O quiz ganha ícone no menu Iniciar e abre numa janela própria, inclusive sem internet.
-- **TV**: abra o endereço no navegador da TV.
+Para atualizar o site depois de uma mudança no app:
+
+```bash
+node ferramentas/preparar-site.mjs
+```
+
+Depois, copie o conteúdo de `dist/site` para o repositório do site, faça o commit e envie (push). O GitHub Pages publica sozinho em cerca de 1 minuto. O Pages fica configurado em **Settings → Pages → Deploy from a branch → main / (root)**.

@@ -266,6 +266,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .barra-topo { display: flex; align-items: center; justify-content: space-between; min-height: 3.2rem; }
 .barra-acoes { display: flex; }
 .barra-acoes > * + * { margin-left: .6rem; }
+.btn-instalar { min-height: 3.1rem; padding: 0 1.1rem; font-size: 1rem; }
 
 .inicio-centro {
   flex: 1 0 auto;

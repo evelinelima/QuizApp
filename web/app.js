@@ -383,6 +383,7 @@
     return h('div', { class: 'barra-topo' },
       h('div', { class: 'logo-mini', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'), h('i')),
       h('div', { class: 'barra-acoes' },
+        pedidoInstalacao ? botao('Instalar', 'btn-secundario btn-instalar', instalarApp, { icone: 'importar', title: 'Instalar o Quiz neste aparelho' }) : null,
         podeTelaCheia() ? botaoTelaCheia() : null,
         h('button', { class: 'icone-btn', type: 'button', 'aria-label': 'Ajustes', title: 'Ajustes', onclick: abrirAjustes }, icone('ajustes'))
       )
@@ -421,6 +422,31 @@
   }
   document.addEventListener('fullscreenchange', aoMudarTelaCheia);
   document.addEventListener('webkitfullscreenchange', aoMudarTelaCheia);
+
+  // ---- Instalar como aplicativo (site aberto no Chrome ou no Edge: celular, Windows, TV) ----
+
+  var pedidoInstalacao = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();          // em vez da faixa do navegador, o app mostra o próprio botão "Instalar"
+    pedidoInstalacao = e;
+    if (estado.tela === 'inicio') renderizar();
+  });
+  window.addEventListener('appinstalled', function () {
+    pedidoInstalacao = null;
+    if (estado.tela === 'inicio') renderizar();
+    aviso('Quiz instalado! Procure o ícone na tela inicial ou no menu Iniciar.');
+  });
+  function instalarApp() {
+    if (!pedidoInstalacao) return;
+    var pedido = pedidoInstalacao;
+    pedidoInstalacao = null;     // o navegador só deixa pedir uma vez
+    pedido.prompt();
+    if (pedido.userChoice && pedido.userChoice.then) {
+      pedido.userChoice.then(function () { if (estado.tela === 'inicio') renderizar(); });
+    } else if (estado.tela === 'inicio') {
+      renderizar();
+    }
+  }
 
   // ======================= Tela: Nova rodada =======================
   // Antes de jogar: quantas perguntas (ex.: 10 de 40) e se o app sorteia ou você escolhe.
