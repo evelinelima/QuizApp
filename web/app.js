@@ -5,7 +5,7 @@
  * Escrito em JavaScript "clássico" (sem ?., ??, etc.) para funcionar também em TVs
  * e painéis de sala de aula com navegador desatualizado.
  *
- * Telas: inicio → jogo → resultado, e inicio → perguntas → editor.
+ * Telas: inicio → rodada → jogo → resultado, e inicio → perguntas → editor.
  */
 (function () {
   'use strict';
@@ -17,49 +17,54 @@
   var NA_PREVIA = window.QUIZ_PREVIA === true;
   var ELOGIOS = ['Mandou bem!', 'Isso mesmo!', 'Acertou!', 'Muito bem!', 'Certinho!'];
 
-  // 40 perguntas de exemplo (Matemática, Ciências, Geografia, História, Português e Artes).
+  // 40 perguntas de exemplo, separadas em 6 temas.
   var EXEMPLOS = [
-    { texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
-    { texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
-    { texto: 'Quem pintou a Mona Lisa?', alternativas: ['Michelangelo', 'Van Gogh', 'Picasso', 'Leonardo da Vinci'], correta: 3 },
-    { texto: 'Qual é o maior oceano do planeta?', alternativas: ['Pacífico', 'Atlântico', 'Índico', 'Ártico'], correta: 0 },
-    { texto: 'Qual é a fórmula química da água?', alternativas: ['CO2', 'H2O', 'O2', 'NaCl'], correta: 1 },
-    { texto: 'Quantos lados tem um hexágono?', alternativas: ['4', '5', '8', '6'], correta: 3 },
-    { texto: 'Qual destas palavras é um verbo?', alternativas: ['Bonito', 'Mesa', 'Correr', 'Rápido'], correta: 2 },
-    { texto: 'Qual é o resultado de 7 × 8?', alternativas: ['56', '54', '58', '64'], correta: 0 },
-    { texto: 'Quanto é a metade de 50?', alternativas: ['20', '30', '25', '15'], correta: 2 },
-    { texto: 'Qual destes números é primo?', alternativas: ['4', '7', '9', '15'], correta: 1 },
-    { texto: 'Quantos minutos tem uma hora?', alternativas: ['60', '30', '100', '120'], correta: 0 },
-    { texto: 'Quanto é 15 + 27?', alternativas: ['32', '41', '52', '42'], correta: 3 },
-    { texto: 'Quantos centímetros tem um metro?', alternativas: ['10', '100', '1000', '50'], correta: 1 },
-    { texto: 'Qual é o dobro de 12?', alternativas: ['14', '22', '24', '36'], correta: 2 },
-    { texto: 'Qual é o maior planeta do Sistema Solar?', alternativas: ['Júpiter', 'Terra', 'Saturno', 'Netuno'], correta: 0 },
-    { texto: 'Qual gás as plantas liberam na fotossíntese?', alternativas: ['Gás carbônico', 'Nitrogênio', 'Hélio', 'Oxigênio'], correta: 3 },
-    { texto: 'Qual órgão bombeia o sangue pelo corpo?', alternativas: ['Pulmão', 'Coração', 'Fígado', 'Estômago'], correta: 1 },
-    { texto: 'Em que estado físico está a água no gelo?', alternativas: ['Líquido', 'Gasoso', 'Sólido', 'Plasma'], correta: 2 },
-    { texto: 'Quantos ossos tem o corpo humano adulto?', alternativas: ['206', '106', '306', '156'], correta: 0 },
-    { texto: 'Qual destes animais é um mamífero?', alternativas: ['Tubarão', 'Pinguim', 'Jacaré', 'Baleia'], correta: 3 },
-    { texto: 'Qual é a estrela mais próxima da Terra?', alternativas: ['Sirius', 'O Sol', 'Alfa Centauri', 'Estrela Polar'], correta: 1 },
-    { texto: 'Qual é o maior país da América do Sul?', alternativas: ['Argentina', 'Peru', 'Brasil', 'Colômbia'], correta: 2 },
-    { texto: 'Qual é o rio com mais água do mundo?', alternativas: ['Amazonas', 'Nilo', 'Mississippi', 'São Francisco'], correta: 0 },
-    { texto: 'Em qual região do Brasil fica a Bahia?', alternativas: ['Norte', 'Sudeste', 'Sul', 'Nordeste'], correta: 3 },
-    { texto: 'Qual é a capital de Portugal?', alternativas: ['Porto', 'Lisboa', 'Madri', 'Coimbra'], correta: 1 },
-    { texto: 'Em que continente fica o Quênia?', alternativas: ['Ásia', 'Europa', 'África', 'Oceania'], correta: 2 },
-    { texto: 'Qual é a capital de Minas Gerais?', alternativas: ['Belo Horizonte', 'Uberlândia', 'Ouro Preto', 'Juiz de Fora'], correta: 0 },
-    { texto: 'Qual é o ponto mais alto do Brasil?', alternativas: ['Pico da Bandeira', 'Monte Roraima', 'Pico Paraná', 'Pico da Neblina'], correta: 3 },
-    { texto: 'Em que ano o Brasil declarou sua independência?', alternativas: ['1500', '1822', '1889', '1888'], correta: 1 },
-    { texto: 'Quem proclamou a independência do Brasil?', alternativas: ['Tiradentes', 'Dom Pedro II', 'Dom Pedro I', 'Deodoro da Fonseca'], correta: 2 },
-    { texto: 'Em que ano a Lei Áurea aboliu a escravidão no Brasil?', alternativas: ['1888', '1822', '1889', '1850'], correta: 0 },
-    { texto: 'Que povo construiu as pirâmides de Gizé?', alternativas: ['Romanos', 'Gregos', 'Maias', 'Egípcios'], correta: 3 },
-    { texto: 'Quem foi o primeiro presidente do Brasil?', alternativas: ['Getúlio Vargas', 'Deodoro da Fonseca', 'Floriano Peixoto', 'Juscelino Kubitschek'], correta: 1 },
-    { texto: 'Qual é o plural de "pão"?', alternativas: ['Pãos', 'Pões', 'Pães', 'Pãoes'], correta: 2 },
-    { texto: 'Qual é o contrário de "alegre"?', alternativas: ['Triste', 'Feliz', 'Contente', 'Animado'], correta: 0 },
-    { texto: 'Quantas sílabas tem a palavra "borboleta"?', alternativas: ['2', '3', '5', '4'], correta: 3 },
-    { texto: 'Qual destas palavras está escrita corretamente?', alternativas: ['Excessão', 'Exceção', 'Exseção', 'Ecessão'], correta: 1 },
-    { texto: 'Qual palavra quer dizer o mesmo que "veloz"?', alternativas: ['Lento', 'Pesado', 'Rápido', 'Calmo'], correta: 2 },
-    { texto: 'Quantas cores tem o arco-íris, tradicionalmente?', alternativas: ['7', '5', '6', '8'], correta: 0 },
-    { texto: 'Qual instrumento musical tem teclas brancas e pretas?', alternativas: ['Violão', 'Flauta', 'Bateria', 'Piano'], correta: 3 }
+    { tema: 'Geografia', texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
+    { tema: 'Ciências', texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
+    { tema: 'Artes', texto: 'Quem pintou a Mona Lisa?', alternativas: ['Michelangelo', 'Van Gogh', 'Picasso', 'Leonardo da Vinci'], correta: 3 },
+    { tema: 'Geografia', texto: 'Qual é o maior oceano do planeta?', alternativas: ['Pacífico', 'Atlântico', 'Índico', 'Ártico'], correta: 0 },
+    { tema: 'Ciências', texto: 'Qual é a fórmula química da água?', alternativas: ['CO2', 'H2O', 'O2', 'NaCl'], correta: 1 },
+    { tema: 'Matemática', texto: 'Quantos lados tem um hexágono?', alternativas: ['4', '5', '8', '6'], correta: 3 },
+    { tema: 'Português', texto: 'Qual destas palavras é um verbo?', alternativas: ['Bonito', 'Mesa', 'Correr', 'Rápido'], correta: 2 },
+    { tema: 'Matemática', texto: 'Qual é o resultado de 7 × 8?', alternativas: ['56', '54', '58', '64'], correta: 0 },
+    { tema: 'Matemática', texto: 'Quanto é a metade de 50?', alternativas: ['20', '30', '25', '15'], correta: 2 },
+    { tema: 'Matemática', texto: 'Qual destes números é primo?', alternativas: ['4', '7', '9', '15'], correta: 1 },
+    { tema: 'Matemática', texto: 'Quantos minutos tem uma hora?', alternativas: ['60', '30', '100', '120'], correta: 0 },
+    { tema: 'Matemática', texto: 'Quanto é 15 + 27?', alternativas: ['32', '41', '52', '42'], correta: 3 },
+    { tema: 'Matemática', texto: 'Quantos centímetros tem um metro?', alternativas: ['10', '100', '1000', '50'], correta: 1 },
+    { tema: 'Matemática', texto: 'Qual é o dobro de 12?', alternativas: ['14', '22', '24', '36'], correta: 2 },
+    { tema: 'Ciências', texto: 'Qual é o maior planeta do Sistema Solar?', alternativas: ['Júpiter', 'Terra', 'Saturno', 'Netuno'], correta: 0 },
+    { tema: 'Ciências', texto: 'Qual gás as plantas liberam na fotossíntese?', alternativas: ['Gás carbônico', 'Nitrogênio', 'Hélio', 'Oxigênio'], correta: 3 },
+    { tema: 'Ciências', texto: 'Qual órgão bombeia o sangue pelo corpo?', alternativas: ['Pulmão', 'Coração', 'Fígado', 'Estômago'], correta: 1 },
+    { tema: 'Ciências', texto: 'Em que estado físico está a água no gelo?', alternativas: ['Líquido', 'Gasoso', 'Sólido', 'Plasma'], correta: 2 },
+    { tema: 'Ciências', texto: 'Quantos ossos tem o corpo humano adulto?', alternativas: ['206', '106', '306', '156'], correta: 0 },
+    { tema: 'Ciências', texto: 'Qual destes animais é um mamífero?', alternativas: ['Tubarão', 'Pinguim', 'Jacaré', 'Baleia'], correta: 3 },
+    { tema: 'Ciências', texto: 'Qual é a estrela mais próxima da Terra?', alternativas: ['Sirius', 'O Sol', 'Alfa Centauri', 'Estrela Polar'], correta: 1 },
+    { tema: 'Geografia', texto: 'Qual é o maior país da América do Sul?', alternativas: ['Argentina', 'Peru', 'Brasil', 'Colômbia'], correta: 2 },
+    { tema: 'Geografia', texto: 'Qual é o rio com mais água do mundo?', alternativas: ['Amazonas', 'Nilo', 'Mississippi', 'São Francisco'], correta: 0 },
+    { tema: 'Geografia', texto: 'Em qual região do Brasil fica a Bahia?', alternativas: ['Norte', 'Sudeste', 'Sul', 'Nordeste'], correta: 3 },
+    { tema: 'Geografia', texto: 'Qual é a capital de Portugal?', alternativas: ['Porto', 'Lisboa', 'Madri', 'Coimbra'], correta: 1 },
+    { tema: 'Geografia', texto: 'Em que continente fica o Quênia?', alternativas: ['Ásia', 'Europa', 'África', 'Oceania'], correta: 2 },
+    { tema: 'Geografia', texto: 'Qual é a capital de Minas Gerais?', alternativas: ['Belo Horizonte', 'Uberlândia', 'Ouro Preto', 'Juiz de Fora'], correta: 0 },
+    { tema: 'Geografia', texto: 'Qual é o ponto mais alto do Brasil?', alternativas: ['Pico da Bandeira', 'Monte Roraima', 'Pico Paraná', 'Pico da Neblina'], correta: 3 },
+    { tema: 'História', texto: 'Em que ano o Brasil declarou sua independência?', alternativas: ['1500', '1822', '1889', '1888'], correta: 1 },
+    { tema: 'História', texto: 'Quem proclamou a independência do Brasil?', alternativas: ['Tiradentes', 'Dom Pedro II', 'Dom Pedro I', 'Deodoro da Fonseca'], correta: 2 },
+    { tema: 'História', texto: 'Em que ano a Lei Áurea aboliu a escravidão no Brasil?', alternativas: ['1888', '1822', '1889', '1850'], correta: 0 },
+    { tema: 'História', texto: 'Que povo construiu as pirâmides de Gizé?', alternativas: ['Romanos', 'Gregos', 'Maias', 'Egípcios'], correta: 3 },
+    { tema: 'História', texto: 'Quem foi o primeiro presidente do Brasil?', alternativas: ['Getúlio Vargas', 'Deodoro da Fonseca', 'Floriano Peixoto', 'Juscelino Kubitschek'], correta: 1 },
+    { tema: 'Português', texto: 'Qual é o plural de "pão"?', alternativas: ['Pãos', 'Pões', 'Pães', 'Pãoes'], correta: 2 },
+    { tema: 'Português', texto: 'Qual é o contrário de "alegre"?', alternativas: ['Triste', 'Feliz', 'Contente', 'Animado'], correta: 0 },
+    { tema: 'Português', texto: 'Quantas sílabas tem a palavra "borboleta"?', alternativas: ['2', '3', '5', '4'], correta: 3 },
+    { tema: 'Português', texto: 'Qual destas palavras está escrita corretamente?', alternativas: ['Excessão', 'Exceção', 'Exseção', 'Ecessão'], correta: 1 },
+    { tema: 'Português', texto: 'Qual palavra quer dizer o mesmo que "veloz"?', alternativas: ['Lento', 'Pesado', 'Rápido', 'Calmo'], correta: 2 },
+    { tema: 'Artes', texto: 'Quantas cores tem o arco-íris, tradicionalmente?', alternativas: ['7', '5', '6', '8'], correta: 0 },
+    { tema: 'Artes', texto: 'Qual instrumento musical tem teclas brancas e pretas?', alternativas: ['Violão', 'Flauta', 'Bateria', 'Piano'], correta: 3 }
   ];
+
+  var SEM_TEMA = 'Sem tema';
+  // Tema de cada exemplo: quem já tinha os exemplos salvos de antes dos temas recebe o tema certo.
+  var TEMA_DOS_EXEMPLOS = Object.create(null);
+  EXEMPLOS.forEach(function (p) { TEMA_DOS_EXEMPLOS[p.texto] = p.tema; });
 
   // ======================= Utilidades =======================
 
@@ -85,8 +90,14 @@
       typeof p.correta === 'number' && p.correta % 1 === 0 && p.correta >= 0 && p.correta <= 3;
   }
 
+  function limparTema(t) {
+    return typeof t === 'string' ? t.replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  }
+
   function normalizar(p) {
-    return { id: p.id || novoId(), texto: p.texto, alternativas: p.alternativas.slice(), correta: p.correta };
+    // Perguntas salvas antes de existirem temas: os exemplos recebem o tema deles; as outras ficam "Sem tema".
+    var tema = typeof p.tema === 'string' ? limparTema(p.tema) : (TEMA_DOS_EXEMPLOS[p.texto] || '');
+    return { id: p.id || novoId(), tema: tema, texto: p.texto, alternativas: p.alternativas.slice(), correta: p.correta };
   }
 
   // ======================= Armazenamento =======================
@@ -104,15 +115,16 @@
     return Array.isArray(lista) ? lista.filter(function (x) { return typeof x === 'string'; }) : [];
   }
 
-  // Como a rodada é montada: quantas perguntas (0 = todas), sorteadas ou escolhidas,
-  // quais foram escolhidas e quais já saíram no sorteio atual.
+  // Como a rodada é montada: de quais temas (vazio = todos), quantas perguntas (0 = todas),
+  // sorteadas ou escolhidas, quais foram escolhidas e quais já saíram no sorteio atual.
   function lerRodada(r) {
     r = r || {};
     return {
       quantidade: [0, 5, 10, 15, 20].indexOf(r.quantidade) >= 0 ? r.quantidade : 10,
       modo: r.modo === 'escolher' ? 'escolher' : 'sortear',
       escolhidas: idsDeTexto(r.escolhidas),
-      usadas: idsDeTexto(r.usadas)
+      usadas: idsDeTexto(r.usadas),
+      temas: idsDeTexto(r.temas)
     };
   }
 
@@ -156,6 +168,52 @@
     }
   }
 
+  // ======================= Temas =======================
+
+  function nomeTema(t) { return t || SEM_TEMA; }
+
+  // Para comparar temas sem ligar para maiúsculas e acentos ("matematica" = "Matemática").
+  function chaveTema(t) {
+    var s = String(t || '');
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.toLowerCase().trim();
+  }
+
+  // Ordem alfabética, com "Sem tema" sempre por último.
+  function compararTemas(a, b) {
+    if (!a) return b ? 1 : 0;
+    if (!b) return -1;
+    return a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
+  }
+
+  // Os temas e quantas perguntas cada um tem.
+  function listarTemas(perguntas) {
+    var contagem = Object.create(null), ordem = [];
+    perguntas.forEach(function (p) {
+      var t = p.tema || '';
+      if (!(t in contagem)) { contagem[t] = 0; ordem.push(t); }
+      contagem[t]++;
+    });
+    return ordem.sort(compararTemas).map(function (t) { return { tema: t, total: contagem[t] }; });
+  }
+
+  // Usa a grafia de um tema que já existe ("matematica" vira "Matemática").
+  function temaCanonico(t) {
+    t = limparTema(t);
+    if (!t) return '';
+    var lista = estado.dados.perguntas;
+    for (var i = 0; i < lista.length; i++) {
+      if (lista[i].tema && chaveTema(lista[i].tema) === chaveTema(t)) return lista[i].tema;
+    }
+    return t;
+  }
+
+  function juntarNomes(nomes) {
+    if (nomes.length <= 1) return nomes.join('');
+    if (nomes.length === 2) return nomes[0] + ' e ' + nomes[1];
+    return nomes.length + ' temas';
+  }
+
   // ======================= Estado =======================
 
   var estado = {
@@ -165,7 +223,8 @@
     jogo: null,      // { rodada, indice, respostas, acertos, elogio, animarPergunta, sorteio }
     editor: null,    // { indice, texto, alternativas, correta, original, erro, focoErro }
     destacar: null,  // índice do cartão para destacar ao voltar para a lista
-    focoDepois: null // seletor do elemento que recebe o foco depois de redesenhar a tela
+    focoDepois: null, // seletor do elemento que recebe o foco depois de redesenhar a tela
+    filtroTema: null  // tema mostrado em "Minhas perguntas" (null = todos)
   };
 
   // ======================= Construção de elementos =======================
@@ -278,7 +337,7 @@
     }
     if (estado.tela === 'resultado') animarAnel(raiz);
     if (estado.tela === 'perguntas' && estado.destacar !== null) {
-      var cartao = raiz.querySelectorAll('.cartao')[estado.destacar];
+      var cartao = raiz.querySelector('.cartao[data-indice="' + estado.destacar + '"]');
       estado.destacar = null;
       if (cartao) {
         cartao.classList.add('destaque');
@@ -374,33 +433,72 @@
     return ids.filter(function (id) { return existentes.indexOf(id) >= 0; });
   }
 
-  // Quantas perguntas a rodada terá de fato (nunca mais do que as cadastradas).
+  // Temas marcados para a rodada (vazio = todos os temas), só os que ainda existem.
+  function temasDaRodada() {
+    var existentes = listarTemas(estado.dados.perguntas).map(function (t) { return t.tema; });
+    return estado.dados.rodada.temas.filter(function (t) { return existentes.indexOf(t) >= 0; });
+  }
+
+  // As perguntas que podem entrar na rodada: as dos temas marcados.
+  function perguntasDaRodada() {
+    var temas = temasDaRodada();
+    var todas = estado.dados.perguntas;
+    if (!temas.length) return todas.slice();
+    return todas.filter(function (p) { return temas.indexOf(p.tema || '') >= 0; });
+  }
+
+  // Perguntas marcadas em "Eu escolho" que são dos temas da rodada.
+  function escolhidasDaRodada() {
+    var ids = perguntasDaRodada().map(function (p) { return p.id; });
+    return soExistentes(estado.dados.rodada.escolhidas).filter(function (id) { return ids.indexOf(id) >= 0; });
+  }
+
+  // Quantas perguntas a rodada terá de fato (nunca mais do que as disponíveis nos temas).
   function quantidadeEfetiva() {
-    var total = estado.dados.perguntas.length;
+    var total = perguntasDaRodada().length;
     var q = estado.dados.rodada.quantidade;
     return q === 0 ? total : Math.min(q, total);
   }
 
   function resumoInicio() {
-    var n = estado.dados.perguntas.length;
-    var r = estado.dados.rodada;
+    var d = estado.dados, r = d.rodada;
+    var n = d.perguntas.length;
     if (n === 0) return 'Nenhuma pergunta cadastrada ainda';
-    var base = plural(n, 'pergunta', 'perguntas') + ' · ';
+    var nomeados = listarTemas(d.perguntas).filter(function (t) { return t.tema; }).length;
+    var base = plural(n, 'pergunta', 'perguntas') + (nomeados >= 2 ? ' em ' + nomeados + ' temas' : '') + ' · ';
+    var marcados = temasDaRodada();
+    var deTemas = marcados.length ? ' de ' + juntarNomes(marcados.map(nomeTema)) : '';
     if (r.modo === 'escolher') {
-      var k = soExistentes(r.escolhidas).length;
+      var k = escolhidasDaRodada().length;
       return base + (k ? plural(k, 'escolhida', 'escolhidas') + ' para a rodada' : 'escolha as da rodada');
     }
     var q = quantidadeEfetiva();
-    return base + (q >= n ? 'rodada com todas' : 'rodadas de ' + q + ' sorteadas');
+    var disponiveis = perguntasDaRodada().length;
+    if (q >= disponiveis) return base + (marcados.length ? 'rodada com as ' + disponiveis + deTemas : 'rodada com todas');
+    return base + 'rodadas de ' + q + ' sorteadas' + deTemas;
   }
 
   function telaRodada() {
-    var d = estado.dados, r = d.rodada, total = d.perguntas.length;
+    var d = estado.dados, r = d.rodada;
+    var cadastradas = d.perguntas.length;
+    var temas = listarTemas(d.perguntas);
+    var nomeados = temas.filter(function (t) { return t.tema; }).length;
+    var marcados = temasDaRodada();
+    var disponiveis = perguntasDaRodada();
+    var total = disponiveis.length;
     var limite = quantidadeEfetiva();
     var todas = limite >= total;
     var escolher = r.modo === 'escolher';
-    var escolhidas = soExistentes(r.escolhidas);
+    var escolhidas = escolhidasDaRodada();
     var cheia = escolhidas.length >= limite;
+
+    function fichaTema(nome, valor, quantas, chave) {
+      var marcada = valor === null ? marcados.length === 0 : marcados.indexOf(valor) >= 0;
+      return h('button', {
+        class: 'ficha ficha-tema', type: 'button', role: 'checkbox', 'aria-checked': String(marcada),
+        'data-tema-rodada': chave, onclick: function () { alternarTemaRodada(valor, chave); }
+      }, nome, h('span', { class: 'ficha-num', text: String(quantas) }));
+    }
 
     function ficha(texto, valor) {
       var marcada = valor === 0 ? (r.quantidade === 0 || r.quantidade > total) : r.quantidade === valor;
@@ -423,10 +521,20 @@
       );
     }
 
+    // Quais temas entram (só aparece quando há mais de um tema)
+    var blocoTemas = temas.length > 1 ? h('section', { class: 'bloco' },
+      h('h2', { class: 'titulo-bloco', text: 'Quais temas?' }),
+      h('div', { class: 'fichas fichas-tema', role: 'group', 'aria-label': 'Temas da rodada' },
+        [fichaTema('Todos', null, cadastradas, 'todos')].concat(temas.map(function (t, i) {
+          return fichaTema(nomeTema(t.tema), t.tema, t.total, String(i));
+        })))
+    ) : null;
+
     // Quantas perguntas já saíram no sorteio (elas só voltam depois que todas saírem)
     var monte = null;
     if (!escolher && !todas) {
-      var jaSairam = soExistentes(r.usadas).length;
+      var idsDisponiveis = disponiveis.map(function (p) { return p.id; });
+      var jaSairam = soExistentes(r.usadas).filter(function (id) { return idsDisponiveis.indexOf(id) >= 0; }).length;
       var textoMonte = jaSairam === 0 ? 'Nenhuma pergunta saiu ainda neste sorteio.'
         : jaSairam >= total ? 'Todas as perguntas já saíram. A próxima rodada começa um sorteio novo.'
         : 'Já saíram ' + jaSairam + ' de ' + total + ' perguntas. As próximas rodadas usam as que faltam.';
@@ -436,8 +544,11 @@
       );
     }
 
+    // "Eu escolho": a lista, separada por tema
     var blocoLista = null;
     if (escolher) {
+      var grupos = listarTemas(disponiveis);
+      var primeiro = true;
       blocoLista = h('section', { class: 'bloco', 'aria-label': 'Perguntas da rodada' },
         h('div', { class: 'barra-lista' },
           h('h2', { class: 'titulo-bloco', text: todas ? 'Marque as perguntas da rodada' : 'Marque até ' + limite + ' perguntas' }),
@@ -446,21 +557,29 @@
             botao('Limpar', 'btn-texto', limparEscolha, { icone: 'fechar', disabled: escolhidas.length === 0 })
           )
         ),
-        h('div', { class: 'lista-escolha' }, d.perguntas.map(function (p, i) {
-          var marcada = escolhidas.indexOf(p.id) >= 0;
-          return h('button', {
-            class: 'item-escolha' + (marcada ? ' marcada' : cheia ? ' bloqueada' : ''),
-            type: 'button', role: 'checkbox', 'aria-checked': String(marcada), 'data-id': p.id,
-            'data-foco': escolhidas.length === 0 && i === 0,
-            onclick: function () { alternarEscolha(p.id); }
-          },
-            h('span', { class: 'caixa', 'aria-hidden': 'true' }, marcada ? icone('certo') : String(i + 1)),
-            h('span', { class: 'item-texto' },
-              h('span', { class: 'item-pergunta', text: p.texto }),
-              h('span', { class: 'item-resposta', text: 'Resposta: ' + LETRAS[p.correta] + ') ' + p.alternativas[p.correta] })
-            )
+        grupos.map(function (g) {
+          var doTema = disponiveis.filter(function (p) { return (p.tema || '') === g.tema; });
+          return h('div', { class: 'grupo-escolha' },
+            grupos.length > 1 ? h('h3', { class: 'grupo-titulo', text: nomeTema(g.tema) }) : null,
+            h('div', { class: 'lista-escolha' }, doTema.map(function (p, k) {
+              var marcada = escolhidas.indexOf(p.id) >= 0;
+              var foco = escolhidas.length === 0 && primeiro;
+              primeiro = false;
+              return h('button', {
+                class: 'item-escolha' + (marcada ? ' marcada' : cheia ? ' bloqueada' : ''),
+                type: 'button', role: 'checkbox', 'aria-checked': String(marcada), 'data-id': p.id,
+                'data-foco': foco,
+                onclick: function () { alternarEscolha(p.id); }
+              },
+                h('span', { class: 'caixa', 'aria-hidden': 'true' }, marcada ? icone('certo') : String(k + 1)),
+                h('span', { class: 'item-texto' },
+                  h('span', { class: 'item-pergunta', text: p.texto }),
+                  h('span', { class: 'item-resposta', text: 'Resposta: ' + LETRAS[p.correta] + ') ' + p.alternativas[p.correta] })
+                )
+              );
+            }))
           );
-        }))
+        })
       );
     }
 
@@ -468,9 +587,13 @@
     var resumo = escolher
       ? (n === 0 ? 'Nenhuma pergunta marcada' : todas ? plural(n, 'pergunta marcada', 'perguntas marcadas') : n + ' de ' + limite + ' marcadas')
       : (todas ? 'Todas as ' + total + ' perguntas' : plural(limite, 'pergunta sorteada', 'perguntas sorteadas'));
+    var detalhe = (marcados.length ? juntarNomes(marcados.map(nomeTema)) + ' · ' : '') +
+      (d.sortear ? 'em ordem misturada' : 'na ordem da lista');
 
     return h('main', { class: 'tela tela-rodada' },
-      cabecalho('Nova rodada', plural(total, 'pergunta cadastrada', 'perguntas cadastradas'), function () { mostrar('inicio'); }),
+      cabecalho('Nova rodada', plural(cadastradas, 'pergunta cadastrada', 'perguntas cadastradas') +
+        (nomeados >= 2 ? ' em ' + nomeados + ' temas' : ''), function () { mostrar('inicio'); }),
+      blocoTemas,
       h('section', { class: 'bloco' },
         h('h2', { class: 'titulo-bloco', text: 'Quantas perguntas?' }),
         h('div', { class: 'fichas', role: 'radiogroup', 'aria-label': 'Quantas perguntas' },
@@ -490,19 +613,32 @@
       h('div', { class: 'barra-iniciar' },
         h('div', { class: 'resumo-rodada' },
           h('strong', { text: resumo }),
-          h('span', { text: d.sortear ? 'em ordem misturada' : 'na ordem da lista' })),
+          h('span', { text: detalhe })),
         botao('Começar', 'btn-primario btn-grande', iniciarJogo, { icone: 'play', disabled: n === 0, 'data-foco': n > 0 })
       )
     );
+  }
+
+  // Liga/desliga um tema na rodada ("Todos" desmarca os temas).
+  function alternarTemaRodada(tema, chave) {
+    var r = estado.dados.rodada;
+    var marcados = temasDaRodada();
+    if (tema === null) marcados = [];
+    else if (marcados.indexOf(tema) >= 0) marcados.splice(marcados.indexOf(tema), 1);
+    else marcados.push(tema);
+    r.temas = marcados;
+    salvarDados();
+    renderizarFocando('[data-tema-rodada="' + chave + '"]');
   }
 
   function mudarQuantidade(valor) {
     var r = estado.dados.rodada;
     r.quantidade = valor;
     var limite = quantidadeEfetiva();
-    var escolhidas = soExistentes(r.escolhidas);
+    var escolhidas = escolhidasDaRodada();
     if (escolhidas.length > limite) {
-      r.escolhidas = escolhidas.slice(0, limite);
+      var sobram = escolhidas.slice(limite);
+      r.escolhidas = soExistentes(r.escolhidas).filter(function (id) { return sobram.indexOf(id) < 0; });
       if (r.modo === 'escolher') aviso('Ficaram só as ' + limite + ' primeiras marcadas');
     }
     salvarDados();
@@ -517,41 +653,46 @@
 
   function alternarEscolha(id) {
     var r = estado.dados.rodada;
-    var escolhidas = soExistentes(r.escolhidas);
-    var pos = escolhidas.indexOf(id);
+    var marcadas = soExistentes(r.escolhidas);
+    var pos = marcadas.indexOf(id);
     if (pos >= 0) {
-      escolhidas.splice(pos, 1);
-    } else if (escolhidas.length >= quantidadeEfetiva()) {
+      marcadas.splice(pos, 1);
+    } else if (escolhidasDaRodada().length >= quantidadeEfetiva()) {
       aviso('Já são ' + quantidadeEfetiva() + '. Desmarque uma para trocar.');
       return;
     } else {
-      escolhidas.push(id);
+      marcadas.push(id);
     }
-    r.escolhidas = escolhidas;
+    r.escolhidas = marcadas;
     salvarDados();
     renderizarFocando('[data-id="' + id + '"]');
   }
 
   function completarSorteando() {
     var r = estado.dados.rodada;
-    var escolhidas = soExistentes(r.escolhidas);
+    var escolhidas = escolhidasDaRodada();
     var faltam = quantidadeEfetiva() - escolhidas.length;
-    var resto = embaralharLista(estado.dados.perguntas.filter(function (p) { return escolhidas.indexOf(p.id) < 0; }));
+    var resto = embaralharLista(perguntasDaRodada().filter(function (p) { return escolhidas.indexOf(p.id) < 0; }));
     var novas = resto.slice(0, Math.max(0, faltam)).map(function (p) { return p.id; });
-    r.escolhidas = escolhidas.concat(novas);
+    r.escolhidas = soExistentes(r.escolhidas).concat(novas);
     salvarDados();
     aviso(plural(novas.length, 'pergunta sorteada', 'perguntas sorteadas'));
     renderizar();
   }
 
+  // Desmarca só as perguntas dos temas da rodada (as marcadas em outros temas continuam guardadas).
   function limparEscolha() {
-    estado.dados.rodada.escolhidas = [];
+    var ids = perguntasDaRodada().map(function (p) { return p.id; });
+    var r = estado.dados.rodada;
+    r.escolhidas = soExistentes(r.escolhidas).filter(function (id) { return ids.indexOf(id) < 0; });
     salvarDados();
     renderizar();
   }
 
   function recomecarSorteio() {
-    estado.dados.rodada.usadas = [];
+    var ids = perguntasDaRodada().map(function (p) { return p.id; });
+    var r = estado.dados.rodada;
+    r.usadas = soExistentes(r.usadas).filter(function (id) { return ids.indexOf(id) < 0; });
     salvarDados();
     aviso('Pronto: todas as perguntas podem sair de novo');
     renderizarFocando('[data-modo-rodada="sortear"]');
@@ -559,14 +700,15 @@
 
   // Sorteio "sem repetir", como tirar cartas de um baralho: só sorteia entre as perguntas
   // que ainda não saíram. Quando faltam menos do que o necessário, entram as que faltam,
-  // completa com as outras e começa um sorteio novo.
-  function sortearDoMonte(todas, quantidade) {
+  // completa com as outras e começa um sorteio novo (só dos temas desta rodada).
+  function sortearDoMonte(disponiveis, quantidade) {
     var r = estado.dados.rodada;
+    var ids = disponiveis.map(function (p) { return p.id; });
     r.usadas = soExistentes(r.usadas);
-    var naoSairam = embaralharLista(todas.filter(function (p) { return r.usadas.indexOf(p.id) < 0; }));
+    var naoSairam = embaralharLista(disponiveis.filter(function (p) { return r.usadas.indexOf(p.id) < 0; }));
     if (naoSairam.length >= quantidade) return naoSairam.slice(0, quantidade);
-    var jaSairam = embaralharLista(todas.filter(function (p) { return r.usadas.indexOf(p.id) >= 0; }));
-    r.usadas = [];
+    var jaSairam = embaralharLista(disponiveis.filter(function (p) { return r.usadas.indexOf(p.id) >= 0; }));
+    r.usadas = r.usadas.filter(function (id) { return ids.indexOf(id) < 0; });
     salvarDados();
     return naoSairam.concat(jaSairam.slice(0, quantidade - naoSairam.length));
   }
@@ -584,18 +726,19 @@
 
   function iniciarJogo() {
     var d = estado.dados, r = d.rodada, todas = d.perguntas;
-    if (!todas.length) return;
+    var disponiveis = perguntasDaRodada();
+    if (!disponiveis.length) return;
     var limite = quantidadeEfetiva();
     var sorteio = false, lista;
 
     if (r.modo === 'escolher') {
-      var ids = soExistentes(r.escolhidas);
-      lista = todas.filter(function (p) { return ids.indexOf(p.id) >= 0; });
+      var ids = escolhidasDaRodada();
+      lista = disponiveis.filter(function (p) { return ids.indexOf(p.id) >= 0; });
       if (!lista.length) { mostrar('rodada'); return; }
-    } else if (limite >= todas.length) {
-      lista = todas.slice();
+    } else if (limite >= disponiveis.length) {
+      lista = disponiveis.slice();
     } else {
-      lista = sortearDoMonte(todas, limite);
+      lista = sortearDoMonte(disponiveis, limite);
       sorteio = true;
       // sem "misturar a ordem": as sorteadas aparecem na ordem da lista
       if (!d.sortear) lista.sort(function (a, b) { return todas.indexOf(a) - todas.indexOf(b); });
@@ -608,12 +751,12 @@
 
   // Chama embaralharAlternativas (regras.js) e confere se a resposta certa continua certa.
   function prepararPergunta(p) {
-    var original = { id: p.id, texto: p.texto, alternativas: p.alternativas.slice(), correta: p.correta };
+    var original = { id: p.id, tema: p.tema || '', texto: p.texto, alternativas: p.alternativas.slice(), correta: p.correta };
     try {
       if (typeof window.embaralharAlternativas === 'function') {
         var r = window.embaralharAlternativas({ texto: p.texto, alternativas: p.alternativas.slice(), correta: p.correta });
         if (perguntaValida(r) && r.alternativas[r.correta] === p.alternativas[p.correta]) {
-          return { id: p.id, texto: r.texto, alternativas: r.alternativas.slice(), correta: r.correta };
+          return { id: p.id, tema: p.tema || '', texto: r.texto, alternativas: r.alternativas.slice(), correta: r.correta };
         }
         console.warn('embaralharAlternativas: a resposta certa mudou de texto. Usando a ordem original.', p.texto);
       }
@@ -695,7 +838,9 @@
 
     return h('main', { class: 'tela tela-jogo' },
       topo,
-      h('div', { class: 'enunciado-area' + animar }, h('h1', { class: 'enunciado' + tamanho, text: p.texto })),
+      h('div', { class: 'enunciado-area' + animar },
+        p.tema ? h('span', { class: 'tema-pergunta', text: p.tema }) : null,
+        h('h1', { class: 'enunciado' + tamanho, text: p.texto })),
       alternativas,
       h('div', { class: 'feedback-area' }, rodape)
     );
@@ -769,15 +914,37 @@
       h('span', { text: 'certas' })
     ));
 
+    // Acertos por tema: mostra onde a turma foi bem e o que vale revisar.
+    var placar = Object.create(null), temasJogados = [];
+    j.rodada.forEach(function (q, i) {
+      var t = q.tema || '';
+      if (!(t in placar)) { placar[t] = { acertos: 0, total: 0 }; temasJogados.push(t); }
+      placar[t].total++;
+      if (j.respostas[i] === q.correta) placar[t].acertos++;
+    });
+    var variosTemas = temasJogados.length > 1;
+    var secaoTemas = variosTemas ? h('section', { class: 'por-tema', 'aria-label': 'Acertos por tema' },
+      h('h2', { text: 'Por tema' }),
+      temasJogados.sort(compararTemas).map(function (t) {
+        var s = placar[t];
+        return h('div', { class: 'linha-tema' },
+          h('span', { class: 'linha-tema-nome', text: nomeTema(t) }),
+          h('span', { class: 'barra-tema', 'aria-hidden': 'true' }, h('span', { style: 'width:' + Math.round(s.acertos * 100 / s.total) + '%' })),
+          h('span', { class: 'linha-tema-num', text: s.acertos + ' de ' + s.total })
+        );
+      })
+    ) : null;
+
     var linhas = j.rodada.map(function (q, i) {
       var r = j.respostas[i];
       var acertou = r === q.correta;
       var marcou = LETRAS[r] + ') ' + q.alternativas[r];
+      var prefixo = variosTemas && q.tema ? q.tema + ' · ' : '';
       return h('div', { class: 'linha-gabarito', tabindex: '0' },
         h('span', { class: 'gab-num ' + (acertou ? 'certo' : 'errado'), 'aria-label': acertou ? 'Certa' : 'Errada', text: String(i + 1) }),
         h('div', null,
           h('p', { class: 'gab-pergunta', text: q.texto }),
-          h('p', { class: 'gab-resposta', text: acertou ? 'Você marcou ' + marcou : 'Você marcou ' + marcou + ' · Certa: ' + LETRAS[q.correta] + ') ' + q.alternativas[q.correta] })
+          h('p', { class: 'gab-resposta', text: prefixo + (acertou ? 'Você marcou ' + marcou : 'Você marcou ' + marcou + ' · Certa: ' + LETRAS[q.correta] + ') ' + q.alternativas[q.correta]) })
         ),
         h('div', { class: 'mini-bolinhas', 'aria-hidden': 'true' }, LETRAS.map(function (l, k) {
           return h('span', { class: 'mini' + (k === q.correta ? ' certa' : k === r ? ' errada' : ''), text: l });
@@ -797,6 +964,7 @@
         ),
         botao('Mudar a rodada', 'btn-texto', function () { mostrar('rodada'); }, { icone: 'ajustes' })
       ),
+      secaoTemas,
       h('section', { class: 'gabarito', 'aria-label': 'Gabarito' },
         h('h2', { text: 'Gabarito' }),
         linhas
@@ -819,6 +987,10 @@
   function telaPerguntas() {
     var d = estado.dados;
     var n = d.perguntas.length;
+    var temas = listarTemas(d.perguntas);
+    var nomeados = temas.filter(function (t) { return t.tema; }).length;
+    if (estado.filtroTema !== null && !temas.some(function (t) { return t.tema === estado.filtroTema; })) estado.filtroTema = null;
+    var filtro = estado.filtroTema;
 
     var config = h('section', { class: 'painel config-quiz', 'aria-label': 'Configurações do quiz' },
       h('div', { class: 'campo' },
@@ -835,24 +1007,55 @@
       )
     );
 
+    // Filtro: ver todas as perguntas ou só as de um tema
+    function fichaFiltro(nome, valor, quantas, chave) {
+      return h('button', {
+        class: 'ficha ficha-tema', type: 'button', role: 'radio', 'aria-checked': String(filtro === valor), 'data-filtro': chave,
+        onclick: function () { estado.filtroTema = valor; renderizarFocando('[data-filtro="' + chave + '"]'); }
+      }, nome, h('span', { class: 'ficha-num', text: String(quantas) }));
+    }
+    var filtros = n > 0 && nomeados > 0
+      ? h('div', { class: 'filtro-temas' },
+          h('div', { class: 'fichas fichas-tema', role: 'radiogroup', 'aria-label': 'Mostrar as perguntas do tema' },
+            [fichaFiltro('Todos', null, n, 'todos')].concat(temas.map(function (t, i) {
+              return fichaFiltro(nomeTema(t.tema), t.tema, t.total, String(i));
+            }))))
+      : null;
+
     var acoes = h('div', { class: 'acoes-lista' },
-      botao('Adicionar pergunta', 'btn-primario', function () { abrirEditor(null); }, { icone: 'mais', 'data-foco': true }),
+      botao(filtro ? 'Adicionar em ' + filtro : 'Adicionar pergunta', 'btn-primario', function () { abrirEditor(null, filtro || ''); }, { icone: 'mais', 'data-foco': true }),
       h('div', { class: 'acoes-arquivo' },
         botao('Importar', 'btn-secundario', escolherArquivo, { icone: 'importar', title: 'Trazer perguntas de um arquivo' }),
         botao('Exportar', 'btn-secundario', exportar, { icone: 'exportar', disabled: n === 0, title: 'Salvar as perguntas num arquivo' })
       )
     );
 
-    var conteudo = n === 0
-      ? h('div', { class: 'vazio' },
-          marcaBolinhas(-1),
-          h('h2', { text: 'Ainda não há perguntas' }),
-          h('p', { text: 'Toque em "Adicionar pergunta" para criar a primeira, ou importe um arquivo.' }))
-      : h('div', { class: 'lista-perguntas' }, d.perguntas.map(cartaoPergunta));
+    var conteudo;
+    if (n === 0) {
+      conteudo = h('div', { class: 'vazio' },
+        marcaBolinhas(-1),
+        h('h2', { text: 'Ainda não há perguntas' }),
+        h('p', { text: 'Toque em "Adicionar pergunta" para criar a primeira, ou importe um arquivo.' }));
+    } else {
+      // Uma seção por tema, em ordem alfabética ("Sem tema" por último)
+      conteudo = h('div', { class: 'secoes-tema' }, temas.filter(function (t) { return filtro === null || t.tema === filtro; }).map(function (t) {
+        var indices = [];
+        d.perguntas.forEach(function (p, i) { if ((p.tema || '') === t.tema) indices.push(i); });
+        return h('section', { class: 'secao-tema', 'aria-label': nomeTema(t.tema) },
+          h('div', { class: 'secao-tema-topo' },
+            h('h2', null, h('span', { text: nomeTema(t.tema) }), h('span', { class: 'secao-tema-num', text: plural(t.total, 'pergunta', 'perguntas') })),
+            t.tema ? botao('Renomear', 'btn-texto', function () { renomearTema(t.tema); }, { icone: 'lapis', 'aria-label': 'Renomear o tema ' + t.tema }) : null
+          ),
+          h('div', { class: 'lista-perguntas' }, indices.map(function (indice, k) { return cartaoPergunta(d.perguntas[indice], indice, k + 1); }))
+        );
+      }));
+    }
 
     return h('main', { class: 'tela tela-perguntas' },
-      cabecalho('Minhas perguntas', n === 0 ? 'Nenhuma pergunta ainda' : plural(n, 'pergunta', 'perguntas'), function () { mostrar('inicio'); }),
+      cabecalho('Minhas perguntas', n === 0 ? 'Nenhuma pergunta ainda' : plural(n, 'pergunta', 'perguntas') +
+        (nomeados >= 2 ? ' em ' + nomeados + ' temas' : ''), function () { mostrar('inicio'); }),
       config,
+      filtros,
       acoes,
       conteudo,
       h('div', { class: 'rodape-lista' }, botao('Restaurar perguntas de exemplo', 'btn-texto', confirmarRestaurar))
@@ -866,9 +1069,11 @@
     );
   }
 
-  function cartaoPergunta(p, i) {
-    return h('article', { class: 'cartao', onclick: function (e) { if (!e.target.closest('button')) abrirEditor(i); } },
-      h('h3', null, h('span', { class: 'num', text: (i + 1) + '.' }), h('span', { text: p.texto })),
+  // `indice` é a posição na lista completa; `numero` é a posição dentro do tema.
+  function cartaoPergunta(p, indice, numero) {
+    var nome = 'a pergunta ' + numero + (p.tema ? ' de ' + p.tema : '');
+    return h('article', { class: 'cartao', 'data-indice': String(indice), onclick: function (e) { if (!e.target.closest('button')) abrirEditor(indice); } },
+      h('h3', null, h('span', { class: 'num', text: numero + '.' }), h('span', { text: p.texto })),
       h('ul', null, p.alternativas.map(function (a, k) {
         var certa = k === p.correta;
         return h('li', { class: certa ? 'correta' : null },
@@ -877,8 +1082,8 @@
         );
       })),
       h('div', { class: 'cartao-acoes' },
-        botao('Editar', 'btn-texto', function () { abrirEditor(i); }, { icone: 'lapis', 'aria-label': 'Editar a pergunta ' + (i + 1) }),
-        botao('Excluir', 'btn-texto btn-perigo', function () { confirmarExclusao(i); }, { icone: 'lixeira', 'aria-label': 'Excluir a pergunta ' + (i + 1) })
+        botao('Editar', 'btn-texto', function () { abrirEditor(indice); }, { icone: 'lapis', 'aria-label': 'Editar ' + nome }),
+        botao('Excluir', 'btn-texto btn-perigo', function () { confirmarExclusao(indice); }, { icone: 'lixeira', 'aria-label': 'Excluir ' + nome })
       )
     );
   }
@@ -929,6 +1134,44 @@
     });
   }
 
+  function renomearTema(antigo) {
+    var quantas = estado.dados.perguntas.filter(function (p) { return p.tema === antigo; }).length;
+    var campo = h('input', { class: 'entrada', type: 'text', maxlength: '40', value: antigo, 'aria-label': 'Novo nome do tema', autocomplete: 'off' });
+
+    function confirmar() {
+      var novo = limparTema(campo.value);
+      if (!novo || novo === antigo) return;
+      // Se já existir um tema com esse nome, as perguntas passam para ele (os dois viram um só).
+      var destino = novo;
+      estado.dados.perguntas.forEach(function (p) {
+        if (p.tema && p.tema !== antigo && chaveTema(p.tema) === chaveTema(novo)) destino = p.tema;
+      });
+      estado.dados.perguntas.forEach(function (p) { if (p.tema === antigo) p.tema = destino; });
+      var r = estado.dados.rodada;
+      r.temas = r.temas.map(function (t) { return t === antigo ? destino : t; })
+        .filter(function (t, i, lista) { return lista.indexOf(t) === i; });
+      if (estado.filtroTema === antigo) estado.filtroTema = destino;
+      salvarDados();
+      renderizar();
+      aviso('Tema renomeado para "' + destino + '"');
+    }
+
+    campo.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); fecharModal(true); confirmar(); }
+    });
+    abrirModal({
+      titulo: 'Renomear tema',
+      texto: 'O novo nome vale para ' + (quantas === 1 ? 'a pergunta' : 'as ' + quantas + ' perguntas') + ' de "' + antigo + '".',
+      conteudo: h('div', { class: 'campo' }, campo),
+      botoes: [
+        { texto: 'Cancelar', classe: 'btn-secundario' },
+        { texto: 'Renomear', classe: 'btn-primario', acao: confirmar }
+      ]
+    });
+    focar(campo, true);
+    if (campo.select) campo.select();
+  }
+
   // ---- Exportar / importar: levar as perguntas do computador para a TV (e vice-versa) ----
 
   function exportar() {
@@ -937,7 +1180,7 @@
       versao: 1,
       titulo: estado.dados.titulo,
       perguntas: estado.dados.perguntas.map(function (p) {
-        return { pergunta: p.texto, alternativas: p.alternativas, correta: p.correta };
+        return { tema: p.tema, pergunta: p.texto, alternativas: p.alternativas, correta: p.correta };
       })
     }, null, 2);
     var base = slug(estado.dados.titulo);
@@ -982,17 +1225,20 @@
     var validas = [];
     itens.forEach(function (it) {
       if (!it) return;
-      var p = { texto: typeof it.pergunta === 'string' ? it.pergunta : it.texto, alternativas: it.alternativas, correta: it.correta };
+      var p = { tema: it.tema, texto: typeof it.pergunta === 'string' ? it.pergunta : it.texto, alternativas: it.alternativas, correta: it.correta };
       if (perguntaValida(p)) validas.push(normalizar(p));
     });
     if (!validas.length) { aviso('Não encontrei perguntas válidas nesse arquivo.'); return; }
 
     var ignoradas = itens.length - validas.length;
     var titulo = !Array.isArray(dados) && typeof dados.titulo === 'string' && dados.titulo.trim() ? dados.titulo.trim() : null;
-    var resumo = 'Encontrei ' + plural(validas.length, 'pergunta', 'perguntas') + ' no arquivo' +
+    var temasArquivo = listarTemas(validas).filter(function (t) { return t.tema; }).length;
+    var resumo = 'Encontrei ' + plural(validas.length, 'pergunta', 'perguntas') +
+      (temasArquivo >= 2 ? ' em ' + temasArquivo + ' temas' : '') + ' no arquivo' +
       (ignoradas ? ' (' + plural(ignoradas, 'ficou', 'ficaram') + ' de fora por estar incompleta)' : '') + '.';
 
     function concluir(substituir) {
+      validas.forEach(function (p) { p.tema = temaCanonico(p.tema); });
       estado.dados.perguntas = substituir ? validas : estado.dados.perguntas.concat(validas);
       if (substituir && titulo) estado.dados.titulo = titulo;
       salvarDados();
@@ -1016,24 +1262,25 @@
 
   // ======================= Tela: Editor =======================
 
-  function abrirEditor(indice) {
+  function abrirEditor(indice, temaPadrao) {
     var p = indice === null ? null : estado.dados.perguntas[indice];
     var e = {
       indice: indice,
+      tema: p ? (p.tema || '') : (temaPadrao || ''),
       texto: p ? p.texto : '',
       alternativas: p ? p.alternativas.slice() : ['', '', '', ''],
       correta: p ? p.correta : null,
       erro: null,
       focoErro: null
     };
-    e.original = JSON.stringify([e.texto, e.alternativas, e.correta]);
+    e.original = JSON.stringify([e.tema, e.texto, e.alternativas, e.correta]);
     estado.editor = e;
     mostrar('editor');
   }
 
   function editorAlterado() {
     var e = estado.editor;
-    return JSON.stringify([e.texto, e.alternativas, e.correta]) !== e.original;
+    return JSON.stringify([e.tema, e.texto, e.alternativas, e.correta]) !== e.original;
   }
 
   function sairDoEditor() {
@@ -1052,6 +1299,27 @@
     var e = estado.editor;
     var nova = e.indice === null;
 
+    // Tema: toque num tema que já existe ou escreva um novo
+    var temasExistentes = listarTemas(estado.dados.perguntas).filter(function (t) { return t.tema; });
+    var fichasTema = h('div', { class: 'fichas fichas-tema', role: 'radiogroup', 'aria-label': 'Temas que já existem' },
+      temasExistentes.map(function (t, i) {
+        return h('button', {
+          class: 'ficha ficha-tema', type: 'button', role: 'radio', 'data-tema-editor': String(i),
+          'aria-checked': String(chaveTema(t.tema) === chaveTema(e.tema)),
+          onclick: function () { e.tema = t.tema; renderizarFocando('[data-tema-editor="' + i + '"]'); }
+        }, t.tema);
+      }));
+    var campoTema = h('input', {
+      id: 'campo-tema', class: 'entrada', type: 'text', maxlength: '40', value: e.tema, autocomplete: 'off',
+      placeholder: temasExistentes.length ? 'Ou escreva um tema novo' : 'Ex.: Matemática',
+      oninput: function (ev) {
+        e.tema = ev.target.value;
+        Array.prototype.forEach.call(fichasTema.children, function (b, i) {
+          b.setAttribute('aria-checked', String(chaveTema(temasExistentes[i].tema) === chaveTema(e.tema)));
+        });
+      }
+    });
+
     var texto = h('textarea', {
       id: 'campo-pergunta', class: 'entrada', rows: '3', maxlength: '280',
       placeholder: 'Escreva a pergunta aqui', 'data-foco': nova,
@@ -1065,7 +1333,7 @@
         h('button', {
           class: 'marcar', type: 'button', role: 'radio', 'data-marcar': String(i),
           'aria-checked': String(certa), 'aria-label': 'Marcar a alternativa ' + l + ' como correta',
-          onclick: function () { e.correta = i; e.erro = null; renderizar(); focar(app.querySelector('[data-marcar="' + i + '"]'), true); }
+          onclick: function () { e.correta = i; e.erro = null; renderizarFocando('[data-marcar="' + i + '"]'); }
         }, certa ? icone('certo') : l),
         h('input', {
           id: 'alt-' + i, class: 'entrada', type: 'text', maxlength: '120', value: e.alternativas[i],
@@ -1076,10 +1344,26 @@
       );
     });
 
+    // Na edição, o número é a posição dentro do tema (como na lista)
+    var subtitulo;
+    if (nova) {
+      subtitulo = 'Vai ser a pergunta ' + (estado.dados.perguntas.length + 1);
+    } else {
+      var atual = estado.dados.perguntas[e.indice], posicao = 0;
+      for (var i = 0; i <= e.indice; i++) {
+        if ((estado.dados.perguntas[i].tema || '') === (atual.tema || '')) posicao++;
+      }
+      subtitulo = nomeTema(atual.tema) + ' · pergunta ' + posicao;
+    }
+
     return h('main', { class: 'tela tela-editor' },
-      cabecalho(nova ? 'Nova pergunta' : 'Editar pergunta',
-        nova ? 'Vai ser a pergunta ' + (estado.dados.perguntas.length + 1) : 'Pergunta ' + (e.indice + 1), sairDoEditor),
+      cabecalho(nova ? 'Nova pergunta' : 'Editar pergunta', subtitulo, sairDoEditor),
       h('div', { class: 'editor' },
+        h('div', { class: 'campo' },
+          h('label', { for: 'campo-tema', text: 'Tema' }),
+          temasExistentes.length ? fichasTema : null,
+          campoTema
+        ),
         h('div', { class: 'campo' }, h('label', { for: 'campo-pergunta', text: 'Pergunta' }), texto),
         h('div', { class: 'campo' },
           h('p', { class: 'rotulo', text: 'Alternativas' }),
@@ -1120,18 +1404,20 @@
       return;
     }
 
-    var p = { id: e.indice === null ? novoId() : estado.dados.perguntas[e.indice].id, texto: texto, alternativas: alts, correta: e.correta };
+    var p = { id: e.indice === null ? novoId() : estado.dados.perguntas[e.indice].id, tema: temaCanonico(e.tema), texto: texto, alternativas: alts, correta: e.correta };
     if (e.indice === null) estado.dados.perguntas.push(p);
     else estado.dados.perguntas[e.indice] = p;
     salvarDados();
 
     if (continuar === true && e.indice === null) {
-      aviso('Pergunta ' + estado.dados.perguntas.length + ' adicionada. Agora escreva a próxima.');
-      abrirEditor(null);
+      aviso('Pergunta adicionada' + (p.tema ? ' em ' + p.tema : '') + '. Agora escreva a próxima.');
+      abrirEditor(null, p.tema);
       window.scrollTo(0, 0);
       return;
     }
 
+    // se a lista está mostrando outro tema, passa a mostrar o tema da pergunta salva
+    if (estado.filtroTema !== null && estado.filtroTema !== p.tema) estado.filtroTema = p.tema;
     estado.destacar = e.indice === null ? estado.dados.perguntas.length - 1 : e.indice;
     mostrar('perguntas');
     aviso(e.indice === null ? 'Pergunta adicionada' : 'Pergunta salva');

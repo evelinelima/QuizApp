@@ -11,8 +11,8 @@ android {
         applicationId = "com.exemplo.quiz"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
     }
 
     // Assinatura fixa: todo APK (gerado aqui, no GitHub ou em outro computador) sai com a

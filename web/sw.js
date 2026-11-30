@@ -1,6 +1,6 @@
 /* Guarda o app no aparelho para abrir mesmo sem internet (quando instalado pelo site).
    Estratégia "rede primeiro": com internet pega a versão mais nova; sem internet usa a cópia guardada. */
-var CACHE = 'quiz-v2';
+var CACHE = 'quiz-v3';
 var ARQUIVOS = ['./', 'index.html', 'estilo.css', 'fontes.css', 'regras.js', 'app.js', 'manifest.webmanifest',
   'icones/icone.svg', 'icones/icone-192.png', 'icones/icone-512.png'];
 

@@ -23,10 +23,20 @@ Para atualizar, instale o `Quiz.apk` novo **por cima** do antigo, **sem desinsta
 
 A chave é de teste (senha padrão `android`), feita para instalar à mão, não para a Play Store. Se este repositório ficar **público**, qualquer pessoa poderá assinar um APK que se instala por cima do seu. Nesse caso, guarde a chave num *secret* do GitHub em vez de deixá-la no repositório.
 
+### Temas
+
+Cada pergunta tem um tema (Matemática, Ciências, Inglês...).
+
+- **No editor:** toque num tema que já existe ou escreva um novo. Se escrever "matematica", o app entende que é "Matemática".
+- **Em Minhas perguntas:** a lista aparece separada por tema, com um filtro para ver só um tema. Com um tema filtrado, **Adicionar** já cria a pergunta nele. O botão **Renomear**, ao lado de cada tema, muda o nome em todas as perguntas daquele tema de uma vez.
+- **No jogo:** o tema aparece em cima de cada pergunta. No resultado, a parte **Por tema** mostra os acertos de cada tema, para saber o que revisar.
+- **Perguntas sem tema** ficam em "Sem tema". As 40 de exemplo já vêm separadas em 6 temas.
+
 ### Rodadas: jogar com só algumas perguntas
 
 Ao tocar em **Começar**, aparece a tela **Nova rodada**:
 
+- **Quais temas?** Todos, ou só os que você marcar (ex.: só Matemática, ou Ciências e Geografia).
 - **Quantas perguntas?** 5, 10, 15, 20 ou todas. A escolha fica salva para as próximas vezes.
 - **Sortear**: o app sorteia as perguntas sem repetir até saírem todas. Com 40 perguntas e rodadas de 10, quatro rodadas passam pelas 40. Depois começa um sorteio novo. Uma pergunta só conta como "já saiu" quando é respondida. O botão **Recomeçar o sorteio** zera isso, por exemplo para uma turma nova.
 - **Eu escolho**: você marca na lista quais perguntas entram, até o limite escolhido. **Completar sorteando** preenche as vagas que faltam.
