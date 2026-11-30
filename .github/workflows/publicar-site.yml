@@ -1,0 +1,55 @@
+name: Publicar site (GitHub Pages)
+# Publica a pasta web/ como site a cada mudança. Pelo link, qualquer pessoa abre o Quiz no
+# navegador do celular, do computador ou da TV, e pode instalar como aplicativo.
+#
+# Precisa do repositório público e de Settings → Pages → Source: "GitHub Actions".
+# Enquanto o Pages não estiver ativado, o workflow só avisa e não publica.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    outputs:
+      ativo: ${{ steps.pages.outputs.ativo }}
+    steps:
+      - name: O GitHub Pages está ativado?
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" --silent 2>/dev/null; then
+            echo "ativo=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "ativo=nao" >> "$GITHUB_OUTPUT"
+            echo "::notice::O GitHub Pages ainda não está ativado (Settings → Pages → Source: GitHub Actions). O site não foi publicado."
+          fi
+
+  publicar:
+    needs: verificar
+    if: needs.verificar.outputs.ativo == 'sim'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publica os arquivos como estão (sem processamento Jekyll)
+        run: touch web/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - id: publicacao
+        uses: actions/deploy-pages@v4

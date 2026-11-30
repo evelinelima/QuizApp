@@ -70,7 +70,6 @@ app/                  ← "moldura" Android: uma WebView que abre a pasta web/
 ferramentas/
   gerar-arquivo-unico.mjs  ← gera dist/Quiz.html (tudo num arquivo só)
   gerar-icones.js          ← gera os ícones PNG e o banner da Android TV
-  preparar-site.mjs        ← monta dist/site para publicar o site (veja abaixo)
 ```
 
 O JavaScript usa só recursos "clássicos", sem `?.`, `??` ou spread em objetos, e o CSS evita `gap` em flexbox e `color-mix`. Isso é de propósito: TVs e painéis de sala de aula costumam ter navegador desatualizado.
@@ -91,16 +90,10 @@ No GitHub, o workflow **Gerar APK e Quiz.html** roda a cada push e deixa os dois
 
 ### Site para outras pessoas
 
-O site fica num **repositório público separado** (ex.: `evelinelima/quiz`), que guarda só os arquivos do app. Assim qualquer pessoa abre pelo link, e este repositório, com o código e a chave de assinatura do APK, continua privado.
+O Quiz é publicado como site a partir deste repositório. A cada mudança no app, o workflow **Publicar site** atualiza o site sozinho em cerca de 1 minuto.
 
-- **Endereço:** `https://evelinelima.github.io/quiz/`. Abre no navegador do celular, do computador e da TV.
+- **Endereço:** `https://evelinelima.github.io/QuizApp/`. Abre no navegador do celular, do computador e da TV.
 - **Instalar:** no Chrome ou no Edge, o botão **Instalar** da tela inicial coloca o Quiz como aplicativo, com ícone na tela do celular ou no menu Iniciar do Windows. Depois de instalado, funciona sem internet.
 - **Perguntas:** cada pessoa cadastra as próprias, guardadas no aparelho dela. Para passar perguntas para alguém, use **Exportar** e **Importar**.
 
-Para atualizar o site depois de uma mudança no app:
-
-```bash
-node ferramentas/preparar-site.mjs
-```
-
-Depois, copie o conteúdo de `dist/site` para o repositório do site, faça o commit e envie (push). O GitHub Pages publica sozinho em cerca de 1 minuto. O Pages fica configurado em **Settings → Pages → Deploy from a branch → main / (root)**.
+Para funcionar, o repositório precisa ser **público**, e o Pages precisa estar ativado em **Settings → Pages → Source: GitHub Actions**. Em repositório público, a chave de teste do APK também fica visível (veja "Atualizar o app sem perder as perguntas").
