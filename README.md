@@ -30,7 +30,7 @@ Cada pergunta tem um tema (Matemática, Ciências, Inglês...).
 - **No editor:** toque num tema que já existe ou escreva um novo. Se escrever "matematica", o app entende que é "Matemática".
 - **Em Minhas perguntas:** a lista aparece separada por tema, com um filtro para ver só um tema. Com um tema filtrado, **Adicionar** já cria a pergunta nele. O botão **Renomear**, ao lado de cada tema, muda o nome em todas as perguntas daquele tema de uma vez.
 - **No jogo:** o tema aparece em cima de cada pergunta. No resultado, a parte **Por tema** mostra os acertos de cada tema, para saber o que revisar.
-- **Perguntas sem tema** ficam em "Sem tema". As 40 de exemplo já vêm separadas em 6 temas.
+- **Perguntas sem tema** ficam em "Sem tema". As 61 de exemplo já vêm separadas em 7 temas, incluindo 21 sobre a história da Copa do Mundo.
 
 ### Níveis de dificuldade
 
@@ -40,7 +40,16 @@ Cada pergunta é **Fácil**, **Média** ou **Difícil**. O nível aparece com tr
 - **Em Minhas perguntas:** cada cartão mostra o nível, e há um filtro por nível que funciona junto com o filtro por tema.
 - **Na Nova rodada:** em **Qual nível de dificuldade?**, escolha um ou mais níveis. Dá para combinar com os temas, por exemplo Matemática + Difícil.
 - **No jogo:** o nível aparece em cima da pergunta. No resultado, a parte **Por nível** mostra os acertos de cada nível, quando a rodada mistura níveis.
-- **Exemplos:** as 40 perguntas de exemplo vêm com nível: 18 fáceis, 13 médias e 9 difíceis.
+- **Exemplos:** as 61 perguntas de exemplo vêm com nível: 24 fáceis, 22 médias e 15 difíceis.
+
+### Perguntas novas que chegam com o app
+
+Quando uma atualização traz um pacote de perguntas, por exemplo **Copa do Mundo** (21 perguntas sobre a história das Copas, da criação da FIFA à Copa feminina), os aparelhos que já têm perguntas salvas mostram um convite na tela inicial:
+
+- **Adicionar** junta as perguntas novas às que já existem, sem apagar nem mudar nenhuma.
+- **Agora não** esconde o convite. O pacote continua disponível em **Minhas perguntas → Adicionar as perguntas de Copa do Mundo**.
+
+Aparelhos novos já começam com todas as perguntas de exemplo.
 
 ### Rodadas: jogar com só algumas perguntas
 

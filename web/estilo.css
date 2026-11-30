@@ -294,6 +294,28 @@ button, input, textarea { font: inherit; color: inherit; }
 .inicio-botoes .btn + .btn { margin-top: .9rem; }
 .dica-rodape { margin: 0; text-align: center; font-size: .9rem; color: var(--tinta-suave); }
 
+/* Convite de novas perguntas (ex.: Copa do Mundo) na tela inicial */
+.oferta-pacote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 36rem;
+  margin-top: 1.8rem;
+  padding: 1rem 1rem 1rem 1.3rem;
+  border-radius: 1.3rem;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  text-align: left;
+  animation: entrar .4s ease-out .3s both;
+}
+.oferta-texto { flex: 1 1 14rem; margin: .2rem .8rem .2rem 0; }
+.oferta-texto strong { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.2rem; }
+.oferta-texto span { display: block; margin-top: .1rem; font-size: .95rem; color: var(--tinta-suave); }
+.oferta-botoes { display: flex; flex-wrap: wrap; align-items: center; }
+.oferta-botoes .btn { margin: .25rem 0 .25rem .4rem; }
+
 /* ============ Pergunta ============ */
 
 .tela-jogo {
@@ -948,7 +970,7 @@ textarea.entrada { min-height: 6.5rem; resize: vertical; }
 .vazio .bol { width: 2.8rem; height: 2.8rem; font-size: 1.3rem; }
 .vazio h2 { margin: 0 0 .4rem; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.7rem; color: var(--tinta); }
 .vazio p { margin: 0; }
-.rodape-lista { display: flex; justify-content: center; margin-top: 2rem; }
+.rodape-lista { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 2rem; }
 
 /* ============ Editor ============ */
 

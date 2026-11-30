@@ -18,6 +18,7 @@
   var ELOGIOS = ['Mandou bem!', 'Isso mesmo!', 'Acertou!', 'Muito bem!', 'Certinho!'];
 
   // 40 perguntas de exemplo, separadas em 6 temas e 3 níveis (18 fáceis, 13 médias, 9 difíceis).
+  // Mais abaixo entram as 21 da Copa do Mundo: ao todo, 61 perguntas em 7 temas.
   var EXEMPLOS = [
     { tema: 'Geografia', nivel: 'facil', texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
     { tema: 'Ciências', nivel: 'facil', texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
@@ -59,6 +60,39 @@
     { tema: 'Português', nivel: 'facil', texto: 'Qual palavra quer dizer o mesmo que "veloz"?', alternativas: ['Lento', 'Pesado', 'Rápido', 'Calmo'], correta: 2 },
     { tema: 'Artes', nivel: 'facil', texto: 'Quantas cores tem o arco-íris, tradicionalmente?', alternativas: ['7', '5', '6', '8'], correta: 0 },
     { tema: 'Artes', nivel: 'facil', texto: 'Qual instrumento musical tem teclas brancas e pretas?', alternativas: ['Violão', 'Flauta', 'Bateria', 'Piano'], correta: 3 }
+  ];
+
+  // Perguntas sobre a história da Copa do Mundo (6 fáceis, 9 médias, 6 difíceis),
+  // feitas a partir do texto de História enviado pela professora.
+  var COPA_DO_MUNDO = [
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Em que ano aconteceu a primeira Copa do Mundo?', alternativas: ['1904', '1930', '1950', '1928'], correta: 1 },
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Qual país sediou a primeira Copa do Mundo?', alternativas: ['Brasil', 'Argentina', 'Uruguai', 'Itália'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Qual seleção venceu a primeira Copa do Mundo?', alternativas: ['Uruguai', 'Argentina', 'Brasil', 'França'], correta: 0 },
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Por que as Copas de 1942 e 1946 não aconteceram?', alternativas: ['Por falta de dinheiro', 'Porque nenhum país quis sediar', 'Por causa da Primeira Guerra Mundial', 'Por causa da Segunda Guerra Mundial'], correta: 3 },
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Qual país vai sediar a Copa do Mundo feminina de 2027?', alternativas: ['Estados Unidos', 'Brasil', 'Japão', 'Alemanha'], correta: 1 },
+    { tema: 'Copa do Mundo', nivel: 'facil', texto: 'Quem era o presidente da FIFA que organizou a primeira Copa do Mundo?', alternativas: ['Thomas Lipton', 'João Havelange', 'Jules Rimet', 'Charles Miller'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Em que ano a FIFA foi criada?', alternativas: ['1904', '1930', '1914', '1889'], correta: 0 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Em que cidade a FIFA foi criada?', alternativas: ['Londres', 'Zurique', 'Paris', 'Roma'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Por que o Uruguai foi escolhido para sediar a primeira Copa do Mundo?', alternativas: ['Era o país mais rico do mundo', 'Era bicampeão olímpico de futebol', 'Foi sorteado pela FIFA', 'Tinha o maior número de clubes'], correta: 1 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Quantas seleções disputaram a primeira Copa do Mundo?', alternativas: ['8', '16', '32', '13'], correta: 3 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Quem pagou as despesas das seleções na primeira Copa do Mundo?', alternativas: ['A FIFA', 'O governo do Uruguai', 'Cada seleção pagou a sua', 'O Comitê Olímpico'], correta: 1 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Até onde o Brasil chegou na Copa do Mundo de 1930?', alternativas: ['Foi campeão', 'Foi vice-campeão', 'Caiu na semifinal', 'Caiu na primeira fase'], correta: 3 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Em que ano a Copa do Mundo voltou a ser disputada, depois da Segunda Guerra?', alternativas: ['1950', '1946', '1948', '1954'], correta: 0 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Em que ano aconteceu a primeira Copa do Mundo de futebol feminino?', alternativas: ['1991', '1970', '1950', '2007'], correta: 0 },
+    { tema: 'Copa do Mundo', nivel: 'medio', texto: 'Qual seleção tem mais títulos na Copa do Mundo feminina?', alternativas: ['Alemanha', 'Japão', 'Estados Unidos', 'Brasil'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Quantos países fundaram a FIFA, em 1904?', alternativas: ['5', '7', '11', '13'], correta: 1 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Em que cidade a FIFA decidiu, em 1928, criar a Copa do Mundo?', alternativas: ['Paris', 'Montevidéu', 'Amsterdã', 'Londres'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Qual é considerado o primeiro torneio internacional de futebol entre clubes, criado em 1909?', alternativas: ['Troféu Sir Thomas Lipton', 'Taça Jules Rimet', 'Copa Libertadores', 'Copa das Confederações'], correta: 0 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'O que prejudicou a seleção brasileira na Copa do Mundo de 1930?', alternativas: ['Lesões de vários jogadores', 'A falta de dinheiro para viajar', 'Brigas entre paulistas e cariocas', 'Uma briga com a FIFA'], correta: 2 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Quais países se ofereceram para sediar a Copa do Mundo de 1942?', alternativas: ['Itália, França e Uruguai', 'Inglaterra, Espanha e México', 'Estados Unidos, Chile e Peru', 'Alemanha, Brasil e Argentina'], correta: 3 },
+    { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Para qual seleção o Brasil perdeu a final da Copa do Mundo feminina de 2007?', alternativas: ['Estados Unidos', 'Noruega', 'Japão', 'Alemanha'], correta: 3 }
+  ];
+  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO);
+
+  // Pacotes de perguntas que chegam com as atualizações do app. Quem já tem perguntas salvas
+  // recebe um convite na tela inicial; nada é adicionado sem a pessoa tocar em "Adicionar".
+  var PACOTES = [
+    { id: 'copa-do-mundo', nome: 'Copa do Mundo', descricao: 'sobre a história das Copas, da criação da FIFA à Copa feminina', perguntas: COPA_DO_MUNDO }
   ];
 
   var SEM_TEMA = 'Sem tema';
@@ -157,10 +191,11 @@
         titulo: typeof d.titulo === 'string' && d.titulo.trim() ? d.titulo : 'Quiz',
         sortear: d.sortear !== false,
         perguntas: d.perguntas.filter(perguntaValida).map(normalizar),
-        rodada: lerRodada(d.rodada)
+        rodada: lerRodada(d.rodada),
+        pacotes: idsDeTexto(d.pacotes)   // pacotes já adicionados ou dispensados
       };
     }
-    return { titulo: 'Quiz', sortear: true, perguntas: exemplos(), rodada: lerRodada() };
+    return { titulo: 'Quiz', sortear: true, perguntas: exemplos(), rodada: lerRodada(), pacotes: PACOTES.map(function (p) { return p.id; }) };
   }
 
   function salvarDados() {
@@ -413,6 +448,7 @@
 
   function telaInicio() {
     var n = estado.dados.perguntas.length;
+    var oferta = pacoteParaOferecer();
     return h('main', { class: 'tela tela-inicio' },
       barraTopo(),
       h('div', { class: 'inicio-centro' },
@@ -422,7 +458,17 @@
         h('div', { class: 'inicio-botoes' },
           botao('Começar', 'btn-primario btn-grande', function () { mostrar('rodada'); }, { icone: 'play', disabled: n === 0, 'data-foco': n > 0 }),
           botao('Minhas perguntas', 'btn-secundario', function () { mostrar('perguntas'); }, { icone: 'lista', 'data-foco': n === 0 })
-        )
+        ),
+        oferta ? h('section', { class: 'oferta-pacote', 'aria-label': 'Novas perguntas' },
+          h('div', { class: 'oferta-texto' },
+            h('strong', { text: 'Novas perguntas: ' + oferta.nome }),
+            h('span', { text: plural(faltandoDoPacote(oferta).length, 'pergunta', 'perguntas') + ' ' + oferta.descricao + '.' })
+          ),
+          h('div', { class: 'oferta-botoes' },
+            botao('Adicionar', 'btn-primario', function () { adicionarPacote(oferta); }, { icone: 'mais' }),
+            botao('Agora não', 'btn-texto', function () { dispensarPacote(oferta); })
+          )
+        ) : null
       ),
       h('p', { class: 'dica-rodape', text: 'Funciona com toque, mouse, teclado e controle remoto.' })
     );
@@ -1254,7 +1300,11 @@
       filtrosNivel,
       acoes,
       conteudo,
-      h('div', { class: 'rodape-lista' }, botao('Restaurar perguntas de exemplo', 'btn-texto', confirmarRestaurar))
+      h('div', { class: 'rodape-lista' },
+        PACOTES.filter(function (pac) { return faltandoDoPacote(pac).length > 0; }).map(function (pac) {
+          return botao('Adicionar as perguntas de ' + pac.nome, 'btn-texto', function () { adicionarPacote(pac); }, { icone: 'mais' });
+        }),
+        botao('Restaurar perguntas de exemplo', 'btn-texto', confirmarRestaurar))
     );
   }
 
@@ -1325,6 +1375,7 @@
         { texto: 'Cancelar', classe: 'btn-secundario', foco: true },
         { texto: 'Restaurar', classe: 'btn-perigo-cheio', acao: function () {
           estado.dados.perguntas = exemplos();
+          estado.dados.pacotes = PACOTES.map(function (pac) { return pac.id; });
           salvarDados();
           renderizar();
           aviso('Perguntas de exemplo restauradas');
@@ -1369,6 +1420,43 @@
     });
     focar(campo, true);
     if (campo.select) campo.select();
+  }
+
+  // ---- Pacotes de perguntas (ex.: Copa do Mundo) ----
+
+  // Perguntas do pacote que a pessoa ainda não tem (compara pelo texto).
+  function faltandoDoPacote(pacote) {
+    var textos = estado.dados.perguntas.map(function (p) { return p.texto; });
+    return pacote.perguntas.filter(function (p) { return textos.indexOf(p.texto) < 0; });
+  }
+
+  function pacoteParaOferecer() {
+    for (var i = 0; i < PACOTES.length; i++) {
+      var pac = PACOTES[i];
+      if (estado.dados.pacotes.indexOf(pac.id) < 0 && faltandoDoPacote(pac).length > 0) return pac;
+    }
+    return null;
+  }
+
+  function marcarPacoteVisto(pacote) {
+    if (estado.dados.pacotes.indexOf(pacote.id) < 0) estado.dados.pacotes.push(pacote.id);
+  }
+
+  function adicionarPacote(pacote) {
+    var novas = faltandoDoPacote(pacote).map(normalizar);
+    estado.dados.perguntas = estado.dados.perguntas.concat(novas);
+    marcarPacoteVisto(pacote);
+    salvarDados();
+    renderizar();
+    aviso(plural(novas.length, 'pergunta adicionada', 'perguntas adicionadas') + ' em ' + pacote.nome);
+  }
+
+  // "Agora não": o convite some, mas o pacote continua em Minhas perguntas.
+  function dispensarPacote(pacote) {
+    marcarPacoteVisto(pacote);
+    salvarDados();
+    renderizar();
+    aviso('Tudo bem. As perguntas de ' + pacote.nome + ' ficam em Minhas perguntas, se quiser depois.');
   }
 
   // ---- Exportar / importar: levar as perguntas do computador para a TV (e vice-versa) ----
