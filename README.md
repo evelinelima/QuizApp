@@ -17,6 +17,12 @@ App de perguntas com 4 alternativas. O mesmo app abre no **celular Android**, no
 | **Celular Android** | Instale o `Quiz.apk`. O Android pede para permitir "instalar apps desconhecidos" na primeira vez. |
 | **Qualquer TV com navegador** | Abra o endereço do site (veja "Publicar como site" abaixo). |
 
+### Atualizar o app sem perder as perguntas
+
+Para atualizar, instale o `Quiz.apk` novo **por cima** do antigo, **sem desinstalar**. As perguntas continuam lá. Isso funciona porque todo APK do projeto é assinado com a mesma chave (`app/chave-assinatura.keystore`). Desinstalar o app apaga as perguntas guardadas no aparelho, então, por segurança, use **Exportar** de vez em quando para ter uma cópia.
+
+A chave é de teste (senha padrão `android`), feita para instalar à mão, não para a Play Store. Se este repositório ficar **público**, qualquer pessoa poderá assinar um APK que se instala por cima do seu. Nesse caso, guarde a chave num *secret* do GitHub em vez de deixá-la no repositório.
+
 ### Rodadas: jogar com só algumas perguntas
 
 Ao tocar em **Começar**, aparece a tela **Nova rodada**:
