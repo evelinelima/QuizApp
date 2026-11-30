@@ -310,6 +310,7 @@ button, input, textarea { font: inherit; color: inherit; }
   text-align: left;
   animation: entrar .4s ease-out .3s both;
 }
+.oferta-pacote + .oferta-pacote { margin-top: .8rem; }
 .oferta-texto { flex: 1 1 14rem; margin: .2rem .8rem .2rem 0; }
 .oferta-texto strong { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.2rem; }
 .oferta-texto span { display: block; margin-top: .1rem; font-size: .95rem; color: var(--tinta-suave); }

@@ -18,7 +18,7 @@
   var ELOGIOS = ['Mandou bem!', 'Isso mesmo!', 'Acertou!', 'Muito bem!', 'Certinho!'];
 
   // 40 perguntas de exemplo, separadas em 6 temas e 3 níveis (18 fáceis, 13 médias, 9 difíceis).
-  // Mais abaixo entram as 21 da Copa do Mundo: ao todo, 61 perguntas em 7 temas.
+  // Mais abaixo entram as 21 da Copa do Mundo e as 45 do quiz literário: ao todo, 106 perguntas em 10 temas.
   var EXEMPLOS = [
     { tema: 'Geografia', nivel: 'facil', texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
     { tema: 'Ciências', nivel: 'facil', texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
@@ -87,12 +87,65 @@
     { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Quais países se ofereceram para sediar a Copa do Mundo de 1942?', alternativas: ['Itália, França e Uruguai', 'Inglaterra, Espanha e México', 'Estados Unidos, Chile e Peru', 'Alemanha, Brasil e Argentina'], correta: 3 },
     { tema: 'Copa do Mundo', nivel: 'dificil', texto: 'Para qual seleção o Brasil perdeu a final da Copa do Mundo feminina de 2007?', alternativas: ['Estados Unidos', 'Noruega', 'Japão', 'Alemanha'], correta: 3 }
   ];
-  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO);
+
+  // Quiz literário: 15 perguntas de cada saga (5 fáceis, 6 médias, 4 difíceis),
+  // com os nomes usados nas edições brasileiras dos livros.
+  var LITERARIO = [
+    { tema: 'Harry Potter', nivel: 'facil', texto: 'Qual é o nome da coruja de Harry Potter?', alternativas: ['Edwiges', 'Bichento', 'Perebas', 'Fawkes'], correta: 0 },
+    { tema: 'Harry Potter', nivel: 'facil', texto: 'Em qual casa de Hogwarts Harry Potter fica?', alternativas: ['Sonserina', 'Corvinal', 'Grifinória', 'Lufa-Lufa'], correta: 2 },
+    { tema: 'Harry Potter', nivel: 'facil', texto: 'Qual é o formato da cicatriz na testa de Harry Potter?', alternativas: ['Uma estrela', 'Um raio', 'Uma lua', 'Um círculo'], correta: 1 },
+    { tema: 'Harry Potter', nivel: 'facil', texto: 'Quem escreveu a saga Harry Potter?', alternativas: ['J.R.R. Tolkien', 'Rick Riordan', 'C.S. Lewis', 'J.K. Rowling'], correta: 3 },
+    { tema: 'Harry Potter', nivel: 'facil', texto: 'De qual plataforma sai o Expresso de Hogwarts?', alternativas: ['Plataforma 7', 'Plataforma 10½', 'Plataforma 9¾', 'Plataforma 3¼'], correta: 2 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Qual é a posição de Harry no time de quadribol?', alternativas: ['Goleiro', 'Batedor', 'Artilheiro', 'Apanhador'], correta: 3 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Qual feitiço desarma o adversário?', alternativas: ['Lumos', 'Expelliarmus', 'Wingardium Leviosa', 'Alohomora'], correta: 1 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Como se chama o elfo doméstico que Harry liberta no segundo livro?', alternativas: ['Dobby', 'Monstro', 'Winky', 'Bicuço'], correta: 0 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Quem é o padrinho de Harry Potter?', alternativas: ['Remo Lupin', 'Rúbeo Hagrid', 'Sirius Black', 'Alvo Dumbledore'], correta: 2 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Como os bruxos chamam as pessoas que não têm magia?', alternativas: ['Aurores', 'Trouxas', 'Duendes', 'Sangues-puros'], correta: 1 },
+    { tema: 'Harry Potter', nivel: 'medio', texto: 'Quantos livros tem a saga principal de Harry Potter?', alternativas: ['5', '6', '8', '7'], correta: 3 },
+    { tema: 'Harry Potter', nivel: 'dificil', texto: 'Qual é a forma do Patrono de Harry Potter?', alternativas: ['Um lobo', 'Uma lontra', 'Um cervo', 'Uma fênix'], correta: 2 },
+    { tema: 'Harry Potter', nivel: 'dificil', texto: 'Como se chama o cão de três cabeças que guarda a Pedra Filosofal?', alternativas: ['Fofo', 'Canino', 'Bicuço', 'Norberto'], correta: 0 },
+    { tema: 'Harry Potter', nivel: 'dificil', texto: 'Qual é o nome da cobra de Voldemort?', alternativas: ['Basilisco', 'Nagini', 'Aragogue', 'Grope'], correta: 1 },
+    { tema: 'Harry Potter', nivel: 'dificil', texto: 'Qual era o nome verdadeiro de Voldemort?', alternativas: ['Pedro Pettigrew', 'Tom Riddle', 'Lúcio Malfoy', 'Severo Snape'], correta: 1 },
+
+    { tema: 'Percy Jackson', nivel: 'facil', texto: 'Quem é o pai de Percy Jackson?', alternativas: ['Zeus', 'Hades', 'Poseidon', 'Apolo'], correta: 2 },
+    { tema: 'Percy Jackson', nivel: 'facil', texto: 'Quem escreveu a saga Percy Jackson e os Olimpianos?', alternativas: ['Rick Riordan', 'J.K. Rowling', 'Suzanne Collins', 'J.R.R. Tolkien'], correta: 0 },
+    { tema: 'Percy Jackson', nivel: 'facil', texto: 'Como se chama o acampamento onde Percy Jackson treina?', alternativas: ['Acampamento Olimpo', 'Acampamento Meio-Sangue', 'Acampamento Atlântida', 'Acampamento Titã'], correta: 1 },
+    { tema: 'Percy Jackson', nivel: 'facil', texto: 'Que tipo de criatura é Grover, o melhor amigo de Percy?', alternativas: ['Um centauro', 'Um ciclope', 'Um minotauro', 'Um sátiro'], correta: 3 },
+    { tema: 'Percy Jackson', nivel: 'facil', texto: 'Annabeth Chase é filha de qual deusa?', alternativas: ['Afrodite', 'Ártemis', 'Atena', 'Hera'], correta: 2 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'No primeiro livro, Percy é acusado de roubar qual objeto?', alternativas: ['O tridente de Poseidon', 'O arco de Ártemis', 'O Velo de Ouro', 'O raio-mestre de Zeus'], correta: 3 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'Como se chama a espada de Percy, que se transforma numa caneta?', alternativas: ['Contracorrente', 'Ferroada', 'Excalibur', 'Relâmpago'], correta: 0 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'Qual centauro treina os heróis no acampamento?', alternativas: ['Dionísio', 'Quíron', 'Luke', 'Argos'], correta: 1 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'Qual deus é o diretor do Acampamento Meio-Sangue?', alternativas: ['Hermes', 'Ares', 'Dionísio', 'Apolo'], correta: 2 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'Que tipo de criatura é Tyson, o meio-irmão de Percy?', alternativas: ['Um sátiro', 'Um gigante', 'Um centauro', 'Um ciclope'], correta: 3 },
+    { tema: 'Percy Jackson', nivel: 'medio', texto: 'Quantos livros tem a série Percy Jackson e os Olimpianos?', alternativas: ['3', '5', '7', '10'], correta: 1 },
+    { tema: 'Percy Jackson', nivel: 'dificil', texto: 'Luke Castellan é filho de qual deus?', alternativas: ['Hermes', 'Ares', 'Apolo', 'Hefesto'], correta: 0 },
+    { tema: 'Percy Jackson', nivel: 'dificil', texto: 'Qual titã, pai dos deuses do Olimpo, é o grande vilão da série?', alternativas: ['Atlas', 'Hipérion', 'Prometeu', 'Cronos'], correta: 3 },
+    { tema: 'Percy Jackson', nivel: 'dificil', texto: 'Como se chama a cadela infernal de estimação de Percy?', alternativas: ['Cérbero', 'Sra. O’Leary', 'Argos', 'Blackjack'], correta: 1 },
+    { tema: 'Percy Jackson', nivel: 'dificil', texto: 'Em qual prédio de Nova York fica a entrada para o Olimpo?', alternativas: ['Estátua da Liberdade', 'Central Park', 'Empire State Building', 'Ponte do Brooklyn'], correta: 2 },
+
+    { tema: 'O Senhor dos Anéis', nivel: 'facil', texto: 'Quem escreveu O Senhor dos Anéis?', alternativas: ['C.S. Lewis', 'J.K. Rowling', 'J.R.R. Tolkien', 'Rick Riordan'], correta: 2 },
+    { tema: 'O Senhor dos Anéis', nivel: 'facil', texto: 'Qual hobbit recebe a missão de destruir o Um Anel?', alternativas: ['Bilbo', 'Frodo', 'Sam', 'Pippin'], correta: 1 },
+    { tema: 'O Senhor dos Anéis', nivel: 'facil', texto: 'Que criatura chama o Anel de "meu precioso"?', alternativas: ['Gollum', 'Sauron', 'Saruman', 'Gandalf'], correta: 0 },
+    { tema: 'O Senhor dos Anéis', nivel: 'facil', texto: 'Qual mago guia a Sociedade do Anel?', alternativas: ['Saruman', 'Radagast', 'Elrond', 'Gandalf'], correta: 3 },
+    { tema: 'O Senhor dos Anéis', nivel: 'facil', texto: 'Como se chama a terra dos hobbits?', alternativas: ['Mordor', 'Gondor', 'Rohan', 'O Condado'], correta: 3 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'Onde o Um Anel precisa ser destruído?', alternativas: ['Em Valfenda', 'Em Minas Tirith', 'Na Montanha da Perdição', 'No Condado'], correta: 2 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'Quantos membros tem a Sociedade do Anel?', alternativas: ['7', '9', '12', '5'], correta: 1 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'Qual é o nome do elfo arqueiro da Sociedade do Anel?', alternativas: ['Legolas', 'Elrond', 'Gimli', 'Boromir'], correta: 0 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'Quem forjou o Um Anel?', alternativas: ['Saruman', 'Gollum', 'Elrond', 'Sauron'], correta: 3 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'Qual é o nome do jardineiro que acompanha Frodo na viagem?', alternativas: ['Merry', 'Sam', 'Pippin', 'Bilbo'], correta: 1 },
+    { tema: 'O Senhor dos Anéis', nivel: 'medio', texto: 'O Senhor dos Anéis é dividido em quantos volumes?', alternativas: ['3', '2', '5', '7'], correta: 0 },
+    { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Como se chama a espada de Frodo, que brilha quando há orcs por perto?', alternativas: ['Andúril', 'Glamdring', 'Ferroada', 'Contracorrente'], correta: 2 },
+    { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Em qual cidade dos elfos a Sociedade do Anel é formada?', alternativas: ['Valfenda', 'Lothlórien', 'Moria', 'Isengard'], correta: 0 },
+    { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Quantos anos Bilbo completa na festa de aniversário do começo da história?', alternativas: ['100', '99', '111', '120'], correta: 2 },
+    { tema: 'O Senhor dos Anéis', nivel: 'dificil', texto: 'Que criaturas parecidas com árvores ajudam a derrotar Saruman?', alternativas: ['Os Orcs', 'Os Ents', 'Os Nazgûl', 'Os Trolls'], correta: 1 }
+  ];
+  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO, LITERARIO);
 
   // Pacotes de perguntas que chegam com as atualizações do app. Quem já tem perguntas salvas
   // recebe um convite na tela inicial; nada é adicionado sem a pessoa tocar em "Adicionar".
   var PACOTES = [
-    { id: 'copa-do-mundo', nome: 'Copa do Mundo', descricao: 'sobre a história das Copas, da criação da FIFA à Copa feminina', perguntas: COPA_DO_MUNDO }
+    { id: 'copa-do-mundo', nome: 'Copa do Mundo', descricao: 'sobre a história das Copas, da criação da FIFA à Copa feminina', perguntas: COPA_DO_MUNDO },
+    { id: 'quiz-literario', nome: 'Quiz literário', descricao: 'das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis', perguntas: LITERARIO }
   ];
 
   var SEM_TEMA = 'Sem tema';
@@ -448,7 +501,7 @@
 
   function telaInicio() {
     var n = estado.dados.perguntas.length;
-    var oferta = pacoteParaOferecer();
+    var ofertas = pacotesParaOferecer();
     return h('main', { class: 'tela tela-inicio' },
       barraTopo(),
       h('div', { class: 'inicio-centro' },
@@ -459,16 +512,18 @@
           botao('Começar', 'btn-primario btn-grande', function () { mostrar('rodada'); }, { icone: 'play', disabled: n === 0, 'data-foco': n > 0 }),
           botao('Minhas perguntas', 'btn-secundario', function () { mostrar('perguntas'); }, { icone: 'lista', 'data-foco': n === 0 })
         ),
-        oferta ? h('section', { class: 'oferta-pacote', 'aria-label': 'Novas perguntas' },
-          h('div', { class: 'oferta-texto' },
-            h('strong', { text: 'Novas perguntas: ' + oferta.nome }),
-            h('span', { text: plural(faltandoDoPacote(oferta).length, 'pergunta', 'perguntas') + ' ' + oferta.descricao + '.' })
-          ),
-          h('div', { class: 'oferta-botoes' },
-            botao('Adicionar', 'btn-primario', function () { adicionarPacote(oferta); }, { icone: 'mais' }),
-            botao('Agora não', 'btn-texto', function () { dispensarPacote(oferta); })
-          )
-        ) : null
+        ofertas.map(function (oferta) {
+          return h('section', { class: 'oferta-pacote', 'aria-label': 'Novas perguntas: ' + oferta.nome },
+            h('div', { class: 'oferta-texto' },
+              h('strong', { text: 'Novas perguntas: ' + oferta.nome }),
+              h('span', { text: plural(faltandoDoPacote(oferta).length, 'pergunta', 'perguntas') + ' ' + oferta.descricao + '.' })
+            ),
+            h('div', { class: 'oferta-botoes' },
+              botao('Adicionar', 'btn-primario', function () { adicionarPacote(oferta); }, { icone: 'mais' }),
+              botao('Agora não', 'btn-texto', function () { dispensarPacote(oferta); })
+            )
+          );
+        })
       ),
       h('p', { class: 'dica-rodape', text: 'Funciona com toque, mouse, teclado e controle remoto.' })
     );
@@ -1430,12 +1485,10 @@
     return pacote.perguntas.filter(function (p) { return textos.indexOf(p.texto) < 0; });
   }
 
-  function pacoteParaOferecer() {
-    for (var i = 0; i < PACOTES.length; i++) {
-      var pac = PACOTES[i];
-      if (estado.dados.pacotes.indexOf(pac.id) < 0 && faltandoDoPacote(pac).length > 0) return pac;
-    }
-    return null;
+  function pacotesParaOferecer() {
+    return PACOTES.filter(function (pac) {
+      return estado.dados.pacotes.indexOf(pac.id) < 0 && faltandoDoPacote(pac).length > 0;
+    });
   }
 
   function marcarPacoteVisto(pacote) {

@@ -30,7 +30,7 @@ Cada pergunta tem um tema (Matemática, Ciências, Inglês...).
 - **No editor:** toque num tema que já existe ou escreva um novo. Se escrever "matematica", o app entende que é "Matemática".
 - **Em Minhas perguntas:** a lista aparece separada por tema, com um filtro para ver só um tema. Com um tema filtrado, **Adicionar** já cria a pergunta nele. O botão **Renomear**, ao lado de cada tema, muda o nome em todas as perguntas daquele tema de uma vez.
 - **No jogo:** o tema aparece em cima de cada pergunta. No resultado, a parte **Por tema** mostra os acertos de cada tema, para saber o que revisar.
-- **Perguntas sem tema** ficam em "Sem tema". As 61 de exemplo já vêm separadas em 7 temas, incluindo 21 sobre a história da Copa do Mundo.
+- **Perguntas sem tema** ficam em "Sem tema". As 106 de exemplo já vêm separadas em 10 temas: 40 de matérias da escola, 21 sobre a história da Copa do Mundo e 45 do quiz literário (Harry Potter, Percy Jackson e O Senhor dos Anéis, 15 de cada).
 
 ### Níveis de dificuldade
 
@@ -40,14 +40,19 @@ Cada pergunta é **Fácil**, **Média** ou **Difícil**. O nível aparece com tr
 - **Em Minhas perguntas:** cada cartão mostra o nível, e há um filtro por nível que funciona junto com o filtro por tema.
 - **Na Nova rodada:** em **Qual nível de dificuldade?**, escolha um ou mais níveis. Dá para combinar com os temas, por exemplo Matemática + Difícil.
 - **No jogo:** o nível aparece em cima da pergunta. No resultado, a parte **Por nível** mostra os acertos de cada nível, quando a rodada mistura níveis.
-- **Exemplos:** as 61 perguntas de exemplo vêm com nível: 24 fáceis, 22 médias e 15 difíceis.
+- **Exemplos:** as 106 perguntas de exemplo vêm com nível: 39 fáceis, 40 médias e 27 difíceis.
 
 ### Perguntas novas que chegam com o app
 
-Quando uma atualização traz um pacote de perguntas, por exemplo **Copa do Mundo** (21 perguntas sobre a história das Copas, da criação da FIFA à Copa feminina), os aparelhos que já têm perguntas salvas mostram um convite na tela inicial:
+Quando uma atualização traz um pacote de perguntas, os aparelhos que já têm perguntas salvas mostram um convite na tela inicial. Os pacotes de agora são:
+
+- **Copa do Mundo:** 21 perguntas sobre a história das Copas, da criação da FIFA à Copa feminina.
+- **Quiz literário:** 45 perguntas das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis (15 de cada, com os nomes das edições brasileiras). Para jogar o quiz literário inteiro, marque as três sagas em **Quais temas?**.
+
+No convite:
 
 - **Adicionar** junta as perguntas novas às que já existem, sem apagar nem mudar nenhuma.
-- **Agora não** esconde o convite. O pacote continua disponível em **Minhas perguntas → Adicionar as perguntas de Copa do Mundo**.
+- **Agora não** esconde o convite. O pacote continua disponível em **Minhas perguntas → Adicionar as perguntas de...**.
 
 Aparelhos novos já começam com todas as perguntas de exemplo.
 
