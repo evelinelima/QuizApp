@@ -38,7 +38,7 @@ Cada pergunta é **Fácil**, **Média** ou **Difícil**. O nível aparece com tr
 
 - **No editor:** escolha o nível de cada pergunta. Perguntas novas começam como Médio.
 - **Em Minhas perguntas:** cada cartão mostra o nível, e há um filtro por nível que funciona junto com o filtro por tema.
-- **Na Nova rodada:** em **Qual nível de dificuldade?**, escolha um ou mais níveis. Dá para combinar com os temas, por exemplo Matemática + Difícil.
+- **Na Nova rodada:** em **Qual nível de dificuldade?**, toque num nível para jogar só com ele. Para juntar níveis (ex.: Fácil e Médio), ligue **Escolher mais de um nível**. Dá para combinar com os temas, por exemplo Matemática + Difícil.
 - **No jogo:** o nível aparece em cima da pergunta. No resultado, a parte **Por nível** mostra os acertos de cada nível, quando a rodada mistura níveis.
 - **Exemplos:** as 206 perguntas de exemplo vêm com nível: 71 fáceis, 77 médias e 58 difíceis.
 
@@ -65,7 +65,7 @@ Aparelhos novos já começam com todas as perguntas de exemplo.
 Ao tocar em **Começar**, aparece a tela **Nova rodada**:
 
 - **Quais temas?** Todos, ou toque num tema para jogar só com ele (ex.: só Matemática). Para juntar temas (ex.: Ciências e Geografia), ligue **Escolher mais de um tema** e marque os que quiser.
-- **Qual nível de dificuldade?** Todos, ou só Fácil, Médio ou Difícil (pode marcar mais de um).
+- **Qual nível de dificuldade?** Todos, ou toque em Fácil, Médio ou Difícil para jogar só com ele. Para juntar níveis, ligue **Escolher mais de um nível**.
 - **Quantas perguntas?** 5, 10, 15, 20 ou todas. A escolha fica salva para as próximas vezes.
 - **Sortear**: o app sorteia as perguntas sem repetir até saírem todas. Com 40 perguntas e rodadas de 10, quatro rodadas passam pelas 40. Depois começa um sorteio novo. Uma pergunta só conta como "já saiu" quando é respondida. O botão **Recomeçar o sorteio** zera isso, por exemplo para uma turma nova.
 - **Eu escolho**: você marca na lista quais perguntas entram, até o limite escolhido. **Completar sorteando** preenche as vagas que faltam.

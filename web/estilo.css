@@ -680,7 +680,7 @@ html[data-tela="rodada"] { scroll-padding-bottom: 8rem; }
 }
 .monte p { margin: .25rem .8rem .25rem 0; color: var(--tinta-suave); }
 .opcao-ordem { margin-top: .8rem; }
-.opcao-temas { margin-top: .6rem; }
+.opcao-varios { margin-top: .6rem; }
 
 .barra-lista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: .6rem; }
 .barra-lista .titulo-bloco { margin: .3rem 1rem .3rem 0; }

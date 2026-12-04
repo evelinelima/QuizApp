@@ -344,11 +344,15 @@
   // sorteadas ou escolhidas, quais foram escolhidas e quais já saíram no sorteio atual.
   function lerRodada(r) {
     r = r || {};
-    // Tocar num tema escolhe só ele; vários temas juntos só com "Escolher mais de um tema" ligado.
-    // Quem tinha vários marcados de antes (quando os toques se somavam) fica com o último escolhido.
+    // Tocar num tema (ou nível) escolhe só ele; vários juntos só com o interruptor "Escolher mais
+    // de um tema" (ou "de um nível") ligado. Quem tinha vários marcados de antes, quando os toques
+    // se somavam, fica com o último escolhido.
     var variosTemas = r.variosTemas === true;
     var temas = idsDeTexto(r.temas);
     if (!variosTemas) temas = temas.slice(-1);
+    var variosNiveis = r.variosNiveis === true;
+    var niveis = idsDeTexto(r.niveis).filter(nivelValido);
+    if (!variosNiveis) niveis = niveis.slice(-1);
     return {
       quantidade: [0, 5, 10, 15, 20].indexOf(r.quantidade) >= 0 ? r.quantidade : 10,
       modo: r.modo === 'escolher' ? 'escolher' : 'sortear',
@@ -356,7 +360,8 @@
       usadas: idsDeTexto(r.usadas),
       temas: temas,
       variosTemas: variosTemas,
-      niveis: idsDeTexto(r.niveis).filter(nivelValido)
+      niveis: niveis,
+      variosNiveis: variosNiveis
     };
   }
 
@@ -852,7 +857,7 @@
         [fichaTema('Todos', null, cadastradas, 'todos')].concat(temas.map(function (t, i) {
           return fichaTema(nomeTema(t.tema), t.tema, t.total, String(i));
         }))),
-      h('div', { class: 'opcao-temas' },
+      h('div', { class: 'opcao-varios' },
         interruptor('Escolher mais de um tema', r.variosTemas, mudarVariosTemas, 'varios-temas'))
     ) : null;
 
@@ -863,7 +868,7 @@
       var valor = info ? info.id : null;
       var marcada = valor === null ? niveisMarcados.length === 0 : niveisMarcados.indexOf(valor) >= 0;
       return h('button', {
-        class: 'ficha ficha-tema', type: 'button', role: 'checkbox', 'aria-checked': String(marcada),
+        class: 'ficha ficha-tema', type: 'button', role: r.variosNiveis ? 'checkbox' : 'radio', 'aria-checked': String(marcada),
         'data-nivel-rodada': valor || 'todos', onclick: function () { alternarNivelRodada(valor); }
       },
         info ? marcaNivel(info.id) : null,
@@ -872,8 +877,10 @@
     }
     var blocoNiveis = mostrarNivel ? h('section', { class: 'bloco' },
       h('h2', { class: 'titulo-bloco', text: 'Qual nível de dificuldade?' }),
-      h('div', { class: 'fichas fichas-tema', role: 'group', 'aria-label': 'Níveis da rodada' },
-        [fichaNivel(null)].concat(NIVEIS.map(function (n) { return fichaNivel(n); })))
+      h('div', { class: 'fichas fichas-tema', role: r.variosNiveis ? 'group' : 'radiogroup', 'aria-label': 'Níveis da rodada' },
+        [fichaNivel(null)].concat(NIVEIS.map(function (n) { return fichaNivel(n); }))),
+      h('div', { class: 'opcao-varios' },
+        interruptor('Escolher mais de um nível', r.variosNiveis, mudarVariosNiveis, 'varios-niveis'))
     ) : null;
 
     // Quantas perguntas já saíram no sorteio (elas só voltam depois que todas saírem)
@@ -998,17 +1005,33 @@
     renderizarFocando('[data-interruptor="varios-temas"]');
   }
 
-  // Liga/desliga um nível na rodada ("Todos" desmarca; marcar os três é o mesmo que "Todos").
+  // Escolhe o nível da rodada ("Todos" desmarca). Tocar num nível deixa só ele marcado; com
+  // "Escolher mais de um nível" ligado, cada toque liga ou desliga aquele nível (os três = "Todos").
   function alternarNivelRodada(nivel) {
     var r = estado.dados.rodada;
     var marcados = niveisDaRodada();
     if (nivel === null) marcados = [];
+    else if (!r.variosNiveis) marcados = [nivel];
     else if (marcados.indexOf(nivel) >= 0) marcados.splice(marcados.indexOf(nivel), 1);
     else marcados.push(nivel);
     if (marcados.length === NIVEIS.length) marcados = [];
     r.niveis = marcados;
     salvarDados();
     renderizarFocando('[data-nivel-rodada="' + (nivel || 'todos') + '"]');
+  }
+
+  // Desligar "Escolher mais de um nível" deixa marcado só o último nível escolhido.
+  // Em r.niveis, o nível marcado por último fica sempre no fim da lista.
+  function mudarVariosNiveis(ligado) {
+    var r = estado.dados.rodada;
+    var marcados = r.niveis.filter(nivelValido);
+    r.variosNiveis = ligado;
+    if (!ligado && marcados.length > 1) {
+      r.niveis = marcados.slice(-1);
+      aviso('Ficou só o nível ' + nivelInfo(r.niveis[0]).nome);
+    }
+    salvarDados();
+    renderizarFocando('[data-interruptor="varios-niveis"]');
   }
 
   function mudarQuantidade(valor) {
