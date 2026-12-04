@@ -1613,7 +1613,12 @@
   }
 
   function adicionarPacote(pacote) {
-    var novas = faltandoDoPacote(pacote).map(normalizar);
+    // Se o tema já existe com outra grafia ("ingles"), as novas entram nele, como no Importar.
+    var novas = faltandoDoPacote(pacote).map(function (p) {
+      var nova = normalizar(p);
+      nova.tema = temaCanonico(nova.tema);
+      return nova;
+    });
     estado.dados.perguntas = estado.dados.perguntas.concat(novas);
     marcarPacoteVisto(pacote);
     salvarDados();

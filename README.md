@@ -55,7 +55,7 @@ Quando uma atualização traz um pacote de perguntas, os aparelhos que já têm 
 
 No convite:
 
-- **Adicionar** junta as perguntas novas às que já existem, sem apagar nem mudar nenhuma.
+- **Adicionar** junta as perguntas novas às que já existem, sem apagar nem mudar nenhuma. Se você já tem um tema com o mesmo nome escrito de outro jeito (por exemplo, "ingles", sem acento), as perguntas novas entram nesse tema.
 - **Agora não** esconde o convite. O pacote continua disponível em **Minhas perguntas → Adicionar as perguntas de...**.
 
 Aparelhos novos já começam com todas as perguntas de exemplo.
