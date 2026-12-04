@@ -47,7 +47,7 @@ Cada pergunta é **Fácil**, **Média** ou **Difícil**. O nível aparece com tr
 Quando uma atualização traz um pacote de perguntas, os aparelhos que já têm perguntas salvas mostram um convite na tela inicial. Os pacotes de agora são:
 
 - **Copa do Mundo:** 21 perguntas sobre a história das Copas, da criação da FIFA à Copa feminina.
-- **Quiz literário:** 45 perguntas das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis (15 de cada, com os nomes das edições brasileiras). Para jogar o quiz literário inteiro, marque as três sagas em **Quais temas?**.
+- **Quiz literário:** 45 perguntas das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis (15 de cada, com os nomes das edições brasileiras). Para jogar o quiz literário inteiro, ligue **Escolher mais de um tema** em **Quais temas?** e marque as três sagas.
 - **Clássicos da literatura:** 50 perguntas em dois temas.
   - **Clássicos infantis** (20): Peter Pan, Cinderela, A Pequena Sereia e Branca de Neve. Só entram detalhes que são iguais no livro original e nas versões mais conhecidas, ou a pergunta diz de qual versão está falando.
   - **Clássicos brasileiros** (30): do Sítio do Picapau Amarelo, O Menino Maluquinho e Meu Pé de Laranja Lima até Dom Casmurro, Memórias Póstumas de Brás Cubas, O Alienista, Iracema, O Guarani, Macunaíma, Vidas Secas, O Cortiço, Capitães da Areia, A Hora da Estrela, Grande Sertão: Veredas, O Quinze, Os Sertões, Triste Fim de Policarpo Quaresma e poemas de Gonçalves Dias, Castro Alves e Drummond.
@@ -64,7 +64,7 @@ Aparelhos novos já começam com todas as perguntas de exemplo.
 
 Ao tocar em **Começar**, aparece a tela **Nova rodada**:
 
-- **Quais temas?** Todos, ou só os que você marcar (ex.: só Matemática, ou Ciências e Geografia).
+- **Quais temas?** Todos, ou toque num tema para jogar só com ele (ex.: só Matemática). Para juntar temas (ex.: Ciências e Geografia), ligue **Escolher mais de um tema** e marque os que quiser.
 - **Qual nível de dificuldade?** Todos, ou só Fácil, Médio ou Difícil (pode marcar mais de um).
 - **Quantas perguntas?** 5, 10, 15, 20 ou todas. A escolha fica salva para as próximas vezes.
 - **Sortear**: o app sorteia as perguntas sem repetir até saírem todas. Com 40 perguntas e rodadas de 10, quatro rodadas passam pelas 40. Depois começa um sorteio novo. Uma pergunta só conta como "já saiu" quando é respondida. O botão **Recomeçar o sorteio** zera isso, por exemplo para uma turma nova.

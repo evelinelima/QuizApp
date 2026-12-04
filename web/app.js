@@ -344,12 +344,18 @@
   // sorteadas ou escolhidas, quais foram escolhidas e quais já saíram no sorteio atual.
   function lerRodada(r) {
     r = r || {};
+    // Tocar num tema escolhe só ele; vários temas juntos só com "Escolher mais de um tema" ligado.
+    // Quem tinha vários marcados de antes (quando os toques se somavam) fica com o último escolhido.
+    var variosTemas = r.variosTemas === true;
+    var temas = idsDeTexto(r.temas);
+    if (!variosTemas) temas = temas.slice(-1);
     return {
       quantidade: [0, 5, 10, 15, 20].indexOf(r.quantidade) >= 0 ? r.quantidade : 10,
       modo: r.modo === 'escolher' ? 'escolher' : 'sortear',
       escolhidas: idsDeTexto(r.escolhidas),
       usadas: idsDeTexto(r.usadas),
-      temas: idsDeTexto(r.temas),
+      temas: temas,
+      variosTemas: variosTemas,
       niveis: idsDeTexto(r.niveis).filter(nivelValido)
     };
   }
@@ -812,7 +818,7 @@
     function fichaTema(nome, valor, quantas, chave) {
       var marcada = valor === null ? marcados.length === 0 : marcados.indexOf(valor) >= 0;
       return h('button', {
-        class: 'ficha ficha-tema', type: 'button', role: 'checkbox', 'aria-checked': String(marcada),
+        class: 'ficha ficha-tema', type: 'button', role: r.variosTemas ? 'checkbox' : 'radio', 'aria-checked': String(marcada),
         'data-tema-rodada': chave, onclick: function () { alternarTemaRodada(valor, chave); }
       }, nome, h('span', { class: 'ficha-num', text: String(quantas) }));
     }
@@ -838,13 +844,16 @@
       );
     }
 
-    // Quais temas entram (só aparece quando há mais de um tema)
+    // Quais temas entram (só aparece quando há mais de um tema). Tocar num tema escolhe só ele;
+    // para juntar temas (como as três sagas do quiz literário), liga-se "Escolher mais de um tema".
     var blocoTemas = temas.length > 1 ? h('section', { class: 'bloco' },
       h('h2', { class: 'titulo-bloco', text: 'Quais temas?' }),
-      h('div', { class: 'fichas fichas-tema', role: 'group', 'aria-label': 'Temas da rodada' },
+      h('div', { class: 'fichas fichas-tema', role: r.variosTemas ? 'group' : 'radiogroup', 'aria-label': 'Temas da rodada' },
         [fichaTema('Todos', null, cadastradas, 'todos')].concat(temas.map(function (t, i) {
           return fichaTema(nomeTema(t.tema), t.tema, t.total, String(i));
-        })))
+        }))),
+      h('div', { class: 'opcao-temas' },
+        interruptor('Escolher mais de um tema', r.variosTemas, mudarVariosTemas, 'varios-temas'))
     ) : null;
 
     // Qual nível de dificuldade (só aparece quando há perguntas de mais de um nível)
@@ -950,7 +959,7 @@
         ),
         monte,
         h('div', { class: 'opcao-ordem' },
-          interruptor('Misturar a ordem das perguntas', d.sortear, function (v) { d.sortear = v; salvarDados(); renderizarFocando('.interruptor'); }))
+          interruptor('Misturar a ordem das perguntas', d.sortear, function (v) { d.sortear = v; salvarDados(); renderizarFocando('[data-interruptor="ordem"]'); }, 'ordem'))
       ),
       blocoLista,
       h('div', { class: 'barra-iniciar' },
@@ -962,16 +971,31 @@
     );
   }
 
-  // Liga/desliga um tema na rodada ("Todos" desmarca os temas).
+  // Escolhe o tema da rodada ("Todos" desmarca os temas). Tocar num tema deixa só ele marcado;
+  // com "Escolher mais de um tema" ligado, cada toque liga ou desliga aquele tema.
   function alternarTemaRodada(tema, chave) {
     var r = estado.dados.rodada;
     var marcados = temasDaRodada();
     if (tema === null) marcados = [];
+    else if (!r.variosTemas) marcados = [tema];
     else if (marcados.indexOf(tema) >= 0) marcados.splice(marcados.indexOf(tema), 1);
     else marcados.push(tema);
     r.temas = marcados;
     salvarDados();
     renderizarFocando('[data-tema-rodada="' + chave + '"]');
+  }
+
+  // Desligar "Escolher mais de um tema" deixa marcado só o último tema escolhido.
+  function mudarVariosTemas(ligado) {
+    var r = estado.dados.rodada;
+    var marcados = temasDaRodada();
+    r.variosTemas = ligado;
+    if (!ligado && marcados.length > 1) {
+      r.temas = marcados.slice(-1);
+      aviso('Ficou só o tema ' + nomeTema(r.temas[0]));
+    }
+    salvarDados();
+    renderizarFocando('[data-interruptor="varios-temas"]');
   }
 
   // Liga/desliga um nível na rodada ("Todos" desmarca; marcar os três é o mesmo que "Todos").
@@ -1509,8 +1533,8 @@
     );
   }
 
-  function interruptor(rotulo, valor, aoMudar) {
-    var btn = h('button', { class: 'interruptor', type: 'button', role: 'switch', 'aria-checked': String(valor) },
+  function interruptor(rotulo, valor, aoMudar, chave) {
+    var btn = h('button', { class: 'interruptor', type: 'button', role: 'switch', 'aria-checked': String(valor), 'data-interruptor': chave },
       h('span', { class: 'trilho', 'aria-hidden': 'true' }),
       h('span', { text: rotulo })
     );
