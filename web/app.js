@@ -18,8 +18,8 @@
   var ELOGIOS = ['Mandou bem!', 'Isso mesmo!', 'Acertou!', 'Muito bem!', 'Certinho!'];
 
   // 40 perguntas de exemplo, separadas em 6 temas e 3 níveis (18 fáceis, 13 médias, 9 difíceis).
-  // Mais abaixo entram as 21 da Copa do Mundo, as 45 do quiz literário e as 50 dos clássicos:
-  // ao todo, 156 perguntas em 12 temas.
+  // Mais abaixo entram as 21 da Copa do Mundo, as 45 do quiz literário, as 50 dos clássicos
+  // e as 50 de inglês: ao todo, 206 perguntas em 13 temas.
   var EXEMPLOS = [
     { tema: 'Geografia', nivel: 'facil', texto: 'Qual é a capital do Brasil?', alternativas: ['Rio de Janeiro', 'São Paulo', 'Brasília', 'Salvador'], correta: 2 },
     { tema: 'Ciências', nivel: 'facil', texto: 'Quantos planetas existem no Sistema Solar?', alternativas: ['7', '8', '9', '10'], correta: 1 },
@@ -197,14 +197,72 @@
     { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Os Sertões, de Euclides da Cunha, conta a história de qual conflito?', alternativas: ['A Guerra do Paraguai', 'A Guerra de Canudos', 'A Revolução Farroupilha', 'A Inconfidência Mineira'], correta: 1 },
     { tema: 'Clássicos brasileiros', nivel: 'dificil', texto: 'Quem escreveu Triste Fim de Policarpo Quaresma?', alternativas: ['Aluísio Azevedo', 'Machado de Assis', 'Lima Barreto', 'Monteiro Lobato'], correta: 2 }
   ];
-  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO, LITERARIO, CLASSICOS);
+
+  // Inglês: 50 perguntas sobre animais (17 fáceis, 17 médias, 16 difíceis), a partir das
+  // perguntas da professora. As dela estão aqui adaptadas para 4 alternativas.
+  var INGLES = [
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which pet is often called “man’s best friend”?', alternativas: ['Horse', 'Dog', 'Cat', 'Hamster'], correta: 1 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Where does a pet fish usually live?', alternativas: ['In a birdcage', 'In a dog house', 'In an aquarium or fishbowl', 'In a litter box'], correta: 2 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What do you call the daily activity of taking a dog outside on a leash for exercise and bathroom breaks?', alternativas: ['Grooming', 'Feeding', 'Walking', 'Hibernating'], correta: 2 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which animal makes the sound “cock-a-doodle-doo”?', alternativas: ['Cat', 'Dog', 'Rooster', 'Duck'], correta: 2 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What sound does a cat make?', alternativas: ['Meow', 'Woof', 'Moo', 'Quack'], correta: 0 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What sound does a cow make?', alternativas: ['Oink', 'Moo', 'Baa', 'Neigh'], correta: 1 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which animal says “quack”?', alternativas: ['Duck', 'Pig', 'Sheep', 'Horse'], correta: 0 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What is a baby dog called?', alternativas: ['A kitten', 'A puppy', 'A calf', 'A chick'], correta: 1 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What is a baby cat called?', alternativas: ['A puppy', 'A foal', 'A kitten', 'A lamb'], correta: 2 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which animal has a very long neck?', alternativas: ['Elephant', 'Zebra', 'Lion', 'Giraffe'], correta: 3 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which pet can learn to repeat words?', alternativas: ['Goldfish', 'Parrot', 'Turtle', 'Rabbit'], correta: 1 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What color is a goldfish usually?', alternativas: ['Blue', 'Green', 'Purple', 'Orange'], correta: 3 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which pet has a hard shell?', alternativas: ['Hamster', 'Rabbit', 'Parrot', 'Turtle'], correta: 3 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'How many legs does a dog have?', alternativas: ['Two', 'Six', 'Eight', 'Four'], correta: 3 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which animal gives us milk?', alternativas: ['A chicken', 'A fish', 'A cow', 'A spider'], correta: 2 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'Which animal has long ears and loves carrots?', alternativas: ['A snake', 'A shark', 'An owl', 'A rabbit'], correta: 3 },
+    { tema: 'Inglês', nivel: 'facil', texto: 'What do bees make?', alternativas: ['Honey', 'Milk', 'Silk', 'Wool'], correta: 0 },
+
+    { tema: 'Inglês', nivel: 'medio', texto: 'What is a female rabbit called?', alternativas: ['A doe', 'A buck', 'A bull', 'A hen'], correta: 0 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'In English, how many lives is a cat said to have?', alternativas: ['Five', 'Seven', 'Nine', 'Three'], correta: 2 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which of these foods can’t dogs eat?', alternativas: ['Carrot', 'Egg', 'Rice', 'Chocolate'], correta: 3 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which common pets were considered sacred guardians in Ancient Egypt?', alternativas: ['Cats', 'Dogs', 'Hamsters', 'Rabbits'], correta: 0 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Where do hamsters store food?', alternativas: ['In their tails', 'In their cheek pouches', 'Under their ears', 'In their paws'], correta: 1 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What is a baby horse called?', alternativas: ['A calf', 'A foal', 'A cub', 'A kid'], correta: 1 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What is a baby cow called?', alternativas: ['A piglet', 'A duckling', 'A lamb', 'A calf'], correta: 3 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Where does a bird lay its eggs?', alternativas: ['In a hive', 'In a burrow', 'In a nest', 'In a den'], correta: 2 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which animal lives in a hive?', alternativas: ['A fox', 'A bat', 'A frog', 'A bee'], correta: 3 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What do you call a doctor for animals?', alternativas: ['A dentist', 'A vet', 'A pilot', 'A chef'], correta: 1 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What do cows eat?', alternativas: ['Meat', 'Fish', 'Grass', 'Insects'], correta: 2 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which animal is called “the king of the jungle”?', alternativas: ['The lion', 'The tiger', 'The elephant', 'The gorilla'], correta: 0 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Complete: “A pet is a ___ animal, not a wild one.”', alternativas: ['dangerous', 'domestic', 'fast', 'hungry'], correta: 1 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What is the largest animal on Earth?', alternativas: ['The elephant', 'The giraffe', 'The blue whale', 'The shark'], correta: 2 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which of these animals can fly?', alternativas: ['A penguin', 'An ostrich', 'A kangaroo', 'A bat'], correta: 3 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'What does a dog wear around its neck to attach a leash?', alternativas: ['A saddle', 'A cage', 'A collar', 'A bowl'], correta: 2 },
+    { tema: 'Inglês', nivel: 'medio', texto: 'Which of these animals is a reptile?', alternativas: ['A rabbit', 'A snake', 'A parrot', 'A hamster'], correta: 1 },
+
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a male rabbit called?', alternativas: ['A doe', 'A buck', 'A ram', 'A stallion'], correta: 1 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'Which word describes an animal that is active at night?', alternativas: ['Nocturnal', 'Herbivore', 'Domestic', 'Aquatic'], correta: 0 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What do you call an animal that eats only plants?', alternativas: ['Carnivore', 'Omnivore', 'Herbivore', 'Predator'], correta: 2 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What do you call an animal that eats both plants and meat?', alternativas: ['Carnivore', 'Herbivore', 'Insectivore', 'Omnivore'], correta: 3 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a group of lions called?', alternativas: ['A herd', 'A pride', 'A flock', 'A school'], correta: 1 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a group of fish called?', alternativas: ['A pack', 'A pride', 'A swarm', 'A school'], correta: 3 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a group of sheep called?', alternativas: ['A flock', 'A pride', 'A school', 'A gaggle'], correta: 0 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a group of wolves called?', alternativas: ['A herd', 'A flock', 'A pack', 'A colony'], correta: 2 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is a small house for a dog in the yard called?', alternativas: ['A stable', 'A kennel', 'A coop', 'A hutch'], correta: 1 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is the cage where a pet rabbit usually lives called?', alternativas: ['A hutch', 'A stable', 'A sty', 'A nest'], correta: 0 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'Which animal sleeps hanging upside down?', alternativas: ['An owl', 'A bat', 'A frog', 'A deer'], correta: 1 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What do you call the long winter sleep of animals like bears?', alternativas: ['Migration', 'Camouflage', 'Hibernation', 'Evolution'], correta: 2 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What do you call it when an animal hides by looking like its surroundings?', alternativas: ['Camouflage', 'Migration', 'Hibernation', 'Pollination'], correta: 0 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is the plural of “mouse”?', alternativas: ['Mouses', 'Meese', 'Mice', 'Mices'], correta: 2 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'What is the plural of “sheep”?', alternativas: ['Sheeps', 'Shoop', 'Sheepies', 'Sheep'], correta: 3 },
+    { tema: 'Inglês', nivel: 'dificil', texto: 'Which of these animals is a mammal that lives in the sea?', alternativas: ['A shark', 'A dolphin', 'A tuna', 'An octopus'], correta: 1 }
+  ];
+  EXEMPLOS = EXEMPLOS.concat(COPA_DO_MUNDO, LITERARIO, CLASSICOS, INGLES);
 
   // Pacotes de perguntas que chegam com as atualizações do app. Quem já tem perguntas salvas
   // recebe um convite na tela inicial; nada é adicionado sem a pessoa tocar em "Adicionar".
   var PACOTES = [
     { id: 'copa-do-mundo', nome: 'Copa do Mundo', descricao: 'sobre a história das Copas, da criação da FIFA à Copa feminina', perguntas: COPA_DO_MUNDO },
     { id: 'quiz-literario', nome: 'Quiz literário', descricao: 'das sagas Harry Potter, Percy Jackson e O Senhor dos Anéis', perguntas: LITERARIO },
-    { id: 'classicos', nome: 'Clássicos da literatura', descricao: 'de contos clássicos (Peter Pan, Cinderela, A Pequena Sereia e Branca de Neve) e de clássicos brasileiros', perguntas: CLASSICOS }
+    { id: 'classicos', nome: 'Clássicos da literatura', descricao: 'de contos clássicos (Peter Pan, Cinderela, A Pequena Sereia e Branca de Neve) e de clássicos brasileiros', perguntas: CLASSICOS },
+    { id: 'ingles-animais', nome: 'Inglês', descricao: 'em inglês sobre animais de estimação e outros bichos, do mais fácil ao mais difícil', perguntas: INGLES }
   ];
 
   var SEM_TEMA = 'Sem tema';
